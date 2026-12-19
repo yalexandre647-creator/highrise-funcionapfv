@@ -57,6 +57,11 @@ class Command:
 
         if command == "stop":
             await self.stop_loop(user.id)
+
+            await self.bot.highrise.send_emote(
+                "idle-posh", user.id
+            )
+
             await self.bot.highrise.send_whisper(
                 user.id, "Emote loop stopped."
             )

@@ -7,6 +7,12 @@ async def on_move(bot, user: User, destination: Position | AnchorPosition) -> No
     if loggers.userMovement:
         print(f"{user.username} moved to {destination}")
 
+    if isinstance(destination, Position):
+        emote_command = bot.command_handler.commands.get("emote")
+
+        if emote_command:
+            emote_command.restart_on_move(user.id)
+
     if getattr(bot, "follow_user_id", None) != user.id:
         return
 

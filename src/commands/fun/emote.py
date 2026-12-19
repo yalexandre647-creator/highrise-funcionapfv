@@ -144,14 +144,9 @@ class Command:
         if command == "stop":
             await self.stop_loop(user.id)
 
-            try:
-                await self.bot.highrise.send_emote(
-                    "", user.id
-                )
-                print("[STOP] ID vazio aceito pelo servidor.")
-
-            except Exception as e:
-                print(f"[STOP] ID vazio recusado: {e}")
+            await self.bot.highrise.send_emote(
+                "idle", user.id
+            )
 
             await self.bot.highrise.send_whisper(
                 user.id, "Emote loop stopped."

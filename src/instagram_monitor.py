@@ -1,4 +1,5 @@
 import os
+import traceback
 from instagrapi import Client
 
 
@@ -23,9 +24,16 @@ def test_connection():
 
     except Exception as e:
         print(
-            f"[INSTAGRAM] Falha na conexão: {type(e).__name__}",
+            f"[INSTAGRAM] Falha: {type(e).__name__}",
             flush=True
         )
+
+        for frame in traceback.extract_tb(e.__traceback__):
+            print(
+                f"[INSTAGRAM] {frame.filename}:"
+                f"{frame.lineno} - {frame.name}",
+                flush=True
+            )
 
         return False
 

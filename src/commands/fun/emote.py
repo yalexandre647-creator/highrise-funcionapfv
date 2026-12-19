@@ -67,7 +67,7 @@ class Command:
 
             if user_id in self.active_emotes:
                 await self.bot.highrise.send_emote(
-                    "idle-posh", user_id
+                    "idle", user_id
                 )
 
         except asyncio.CancelledError:

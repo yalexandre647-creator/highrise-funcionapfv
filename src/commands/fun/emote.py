@@ -10,11 +10,22 @@ class Command:
         self.description = "Execute emotes by name or number in a loop"
         self.cooldown = 0
         self.active_loops = {}
+        self.active_emotes = {}
+        self.pending_restarts = {}
 
         if not hasattr(self.bot, "emote_adjustments"):
             self.bot.emote_adjustments = {}
 
     async def stop_loop(self, user_id):
+        pending = self.pending_restarts.pop(user_id, None)
+
+        if pending and pending is not asyncio.current_task():
+            pending.cancel()
+
+        self.active_emotes.pop(user_id, None)
+        await self.cancel_loop(user_id)
+
+    async def cancel_loop(self, user_id):
         task = self.active_loops.pop(user_id, None)
 
         if task and not task.done():
@@ -23,6 +34,46 @@ class Command:
                 await task
             except asyncio.CancelledError:
                 pass
+
+    def restart_on_move(self, user_id):
+        if user_id not in self.active_emotes:
+            return
+
+        pending = self.pending_restarts.pop(user_id, None)
+
+        if pending and not pending.done():
+            pending.cancel()
+
+        self.pending_restarts[user_id] = asyncio.create_task(
+            self.restart_after_move(user_id)
+        )
+
+    async def restart_after_move(self, user_id):
+        try:
+            await asyncio.sleep(0.5)
+
+            emote = self.active_emotes.get(user_id)
+
+            if emote is None:
+                return
+
+            await self.cancel_loop(user_id)
+
+            if self.active_emotes.get(user_id) is not emote:
+                return
+
+            emote_id, duration = emote
+
+            self.active_loops[user_id] = asyncio.create_task(
+                self.emote_loop(user_id, emote_id, duration)
+            )
+
+        except asyncio.CancelledError:
+            pass
+
+        finally:
+            if self.pending_restarts.get(user_id) is asyncio.current_task():
+                self.pending_restarts.pop(user_id, None)
 
     async def emote_loop(self, user_id, emote_id, duration):
         try:
@@ -48,6 +99,7 @@ class Command:
         finally:
             if self.active_loops.get(user_id) is asyncio.current_task():
                 self.active_loops.pop(user_id, None)
+                self.active_emotes.pop(user_id, None)
 
     async def execute(self, user: User, args: list, message: str):
         if not args:
@@ -98,6 +150,8 @@ class Command:
         duration = float(selected_emote["duration"])
 
         await self.stop_loop(user.id)
+
+        self.active_emotes[user.id] = (emote_id, duration)
 
         task = asyncio.create_task(
             self.emote_loop(user.id, emote_id, duration)

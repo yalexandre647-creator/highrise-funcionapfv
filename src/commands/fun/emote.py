@@ -50,7 +50,7 @@ class Command:
 
     async def restart_after_move(self, user_id):
         try:
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(0)
 
             emote = self.active_emotes.get(user_id)
 

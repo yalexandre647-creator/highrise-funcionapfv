@@ -65,7 +65,9 @@ class Command:
             emote_id, duration = emote
 
             self.active_loops[user_id] = asyncio.create_task(
-                self.emote_loop(user_id, emote_id, duration)
+                self.emote_loop(
+                    user_id, emote_id, duration, skip_first=True
+                )
             )
 
         except asyncio.CancelledError:
@@ -75,12 +77,15 @@ class Command:
             if self.pending_restarts.get(user_id) is asyncio.current_task():
                 self.pending_restarts.pop(user_id, None)
 
-    async def emote_loop(self, user_id, emote_id, duration):
+    async def emote_loop(self, user_id, emote_id, duration, skip_first=False):
         try:
             while True:
                 start_time = asyncio.get_running_loop().time()
 
-                await self.bot.highrise.send_emote(emote_id, user_id)
+                if not skip_first:
+                    await self.bot.highrise.send_emote(emote_id, user_id)
+
+                skip_first = False
 
                 elapsed = asyncio.get_running_loop().time() - start_time
 

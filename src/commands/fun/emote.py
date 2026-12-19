@@ -12,17 +12,25 @@ class Command:
         self.active_loops = {}
         self.active_emotes = {}
         self.pending_restarts = {}
+        self.movement_tasks = {}
 
         if not hasattr(self.bot, "emote_adjustments"):
             self.bot.emote_adjustments = {}
 
     async def stop_loop(self, user_id):
-        pending = self.pending_restarts.pop(user_id, None)
-
-        if pending and pending is not asyncio.current_task():
-            pending.cancel()
-
         self.active_emotes.pop(user_id, None)
+
+        pending = self.pending_restarts.pop(user_id, None)
+        movement = self.movement_tasks.pop(user_id, None)
+
+        for task in (pending, movement):
+            if task and task is not asyncio.current_task():
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
+
         await self.cancel_loop(user_id)
 
     async def cancel_loop(self, user_id):
@@ -44,30 +52,53 @@ class Command:
         if pending and not pending.done():
             pending.cancel()
 
+        if user_id not in self.movement_tasks:
+            self.movement_tasks[user_id] = asyncio.create_task(
+                self.prepare_movement(user_id)
+            )
+
         self.pending_restarts[user_id] = asyncio.create_task(
             self.restart_after_move(user_id)
         )
 
+    async def prepare_movement(self, user_id):
+        try:
+            await self.cancel_loop(user_id)
+
+            if user_id in self.active_emotes:
+                await self.bot.highrise.send_emote(
+                    "idle-posh", user_id
+                )
+
+        except asyncio.CancelledError:
+            raise
+
+        except Exception as e:
+            print(f"[MOVEMENT] Erro no Posh: {e}")
+
     async def restart_after_move(self, user_id):
         try:
-            await asyncio.sleep(0)
+            await asyncio.sleep(0.5)
+
+            movement = self.movement_tasks.get(user_id)
+
+            if movement:
+                await asyncio.shield(movement)
 
             emote = self.active_emotes.get(user_id)
 
             if emote is None:
                 return
 
-            await self.cancel_loop(user_id)
-
-            if self.active_emotes.get(user_id) is not emote:
+            if self.pending_restarts.get(user_id) is not asyncio.current_task():
                 return
 
             emote_id, duration = emote
 
+            self.movement_tasks.pop(user_id, None)
+
             self.active_loops[user_id] = asyncio.create_task(
-                self.emote_loop(
-                    user_id, emote_id, duration, skip_first=True
-                )
+                self.emote_loop(user_id, emote_id, duration)
             )
 
         except asyncio.CancelledError:
@@ -77,15 +108,12 @@ class Command:
             if self.pending_restarts.get(user_id) is asyncio.current_task():
                 self.pending_restarts.pop(user_id, None)
 
-    async def emote_loop(self, user_id, emote_id, duration, skip_first=False):
+    async def emote_loop(self, user_id, emote_id, duration):
         try:
             while True:
                 start_time = asyncio.get_running_loop().time()
 
-                if not skip_first:
-                    await self.bot.highrise.send_emote(emote_id, user_id)
-
-                skip_first = False
+                await self.bot.highrise.send_emote(emote_id, user_id)
 
                 elapsed = asyncio.get_running_loop().time() - start_time
 
@@ -101,6 +129,7 @@ class Command:
 
         except asyncio.CancelledError:
             pass
+
         finally:
             if self.active_loops.get(user_id) is asyncio.current_task():
                 self.active_loops.pop(user_id, None)

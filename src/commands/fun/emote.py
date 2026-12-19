@@ -153,10 +153,6 @@ class Command:
             except Exception as e:
                 print(f"[STOP] ID vazio recusado: {e}")
 
-                await self.bot.highrise.send_emote(
-                    "idle-posh", user.id
-                )
-
             await self.bot.highrise.send_whisper(
                 user.id, "Emote loop stopped."
             )

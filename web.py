@@ -21,17 +21,6 @@ bot_process = subprocess.Popen(
 log(f"Bot process started. PID: {bot_process.pid}")
 
 
-# Teste temporário do Instagram
-if os.getenv("INSTAGRAM_TEST") == "1":
-    log("Starting Instagram connection test...")
-
-    subprocess.Popen(
-        [sys.executable, "-u", "src/instagram_monitor.py"],
-        stdout=sys.stdout,
-        stderr=sys.stderr
-    )
-
-
 class HealthHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):

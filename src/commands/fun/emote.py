@@ -122,7 +122,7 @@ class Command:
                 )
 
                 wait_time = max(
-                    duration * 0.95 + adjustment - elapsed, 0.10
+                    duration + adjustment - elapsed, 0.10
                 )
 
                 await asyncio.sleep(wait_time)

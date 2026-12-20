@@ -1342,22 +1342,22 @@
   {
     "name": "stormgroove",
     "id": "emote-rainstruck-success",
-    "duration": 5.5
+    "duration": 5.25
   },
   {
     "name": "zen",
     "id": "emote-meditate-idle",
-    "duration": 15.0
+    "duration": 16.0
   },
   {
     "name": "sixseven",
     "id": "emote-sixseven",
-    "duration": 4.7
+    "duration": 5.1
   },
   {
     "name": "scubadance",
     "id": "emote-scuba-dance",
-    "duration": 8.5
+    "duration": 7.7
   },
   {
     "name": "spiling tea right",
@@ -1372,7 +1372,7 @@
   {
     "name": "emote-wink-star",
     "id": "emote-wink-star",
-    "duration": 7
+    "duration": 8.0
   },
   {
     "name": "head in clouds",
@@ -1382,7 +1382,7 @@
   {
     "name": "pumpkindance",
     "id": "emote-solo-pumpkindance-left",
-    "duration": 8
+    "duration": 7.0
   },
   {
     "name": "pumpkindancetogether",
@@ -1392,21 +1392,21 @@
   {
     "name": "scaredtodeath",
     "id": "emote-jumpscared1",
-    "duration": 8
+    "duration": 9.0
   },
   {
     "name": "boogotyou",
     "id": "emote-jumpscared2",
-    "duration": 7
+    "duration": 7.6
   },
   {
     "name": "theexorcism",
     "id": "emote-jumpscared3",
-    "duration": 3
+    "duration": 1.31
   },
   {
     "name": "summoning",
     "id": "emote-summoning",
-    "duration": 7
+    "duration": 8.66
   }
 ]

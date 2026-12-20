@@ -117,12 +117,16 @@ class Command:
 
                 elapsed = asyncio.get_running_loop().time() - start_time
 
+                current_duration = self.active_emotes.get(
+                    user_id, (emote_id, duration)
+                )[1]
+
                 adjustment = self.bot.emote_adjustments.get(
                     emote_id, 0.0
                 )
 
                 wait_time = max(
-                    duration + adjustment - elapsed, 0.10
+                    current_duration + adjustment - elapsed, 0.10
                 )
 
                 await asyncio.sleep(wait_time)

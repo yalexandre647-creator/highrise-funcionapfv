@@ -7,12 +7,12 @@
   {
     "name": "relaxed",
     "id": "idle_layingdown2",
-    "duration": 21.5
+    "duration": 20.5
   },
   {
     "name": "attentive",
     "id": "idle_layingdown",
-    "duration": 24.6
+    "duration": 24.0
   },
   {
     "name": "sleepy",
@@ -22,32 +22,32 @@
   {
     "name": "poutyface",
     "id": "idle-sad",
-    "duration": 24.4
+    "duration": 23.4
   },
   {
     "name": "posh",
     "id": "idle-posh",
-    "duration": 21.9
+    "duration": 20.9
   },
   {
     "name": "tiredloop",
     "id": "idle-loop-tired",
-    "duration": 22
+    "duration": 21.0
   },
   {
     "name": "taploop",
     "id": "idle-loop-tapdance",
-    "duration": 6.3
+    "duration": 5.9
   },
   {
     "name": "sit",
     "id": "idle-loop-sitfloor",
-    "duration": 21.7
+    "duration": 20.7
   },
   {
     "name": "shyloop",
     "id": "idle-loop-shy",
-    "duration": 16.5
+    "duration": 15.9
   },
   {
     "name": "bummed",
@@ -57,12 +57,12 @@
   {
     "name": "chillin",
     "id": "idle-loop-happy",
-    "duration": 18.8
+    "duration": 17.8
   },
   {
     "name": "annoyed",
     "id": "idle-loop-annoyed",
-    "duration": 17.1
+    "duration": 16.5
   },
   {
     "name": "aerobics",
@@ -72,52 +72,52 @@
   {
     "name": "ponder",
     "id": "idle-lookup",
-    "duration": 22.3
+    "duration": 20.8
   },
   {
     "name": "heropose",
     "id": "idle-hero",
-    "duration": 21.9
+    "duration": 20.9
   },
   {
     "name": "relaxing",
     "id": "idle-floorsleeping2",
-    "duration": 17.3
+    "duration": 16.3
   },
   {
     "name": "cozynap",
     "id": "idle-floorsleeping",
-    "duration": 13.9
+    "duration": 13.05
   },
   {
     "name": "feelthebeat",
     "id": "idle-dance-headbobbing",
-    "duration": 25.4
+    "duration": 24.55
   },
   {
     "name": "irritated",
     "id": "idle-angry",
-    "duration": 25.4
+    "duration": 24.1
   },
   {
     "name": "afk",
     "id": "emote-afk-idle",
-    "duration": 10
+    "duration": 9.9
   },
   {
     "name": "fastsing",
     "id": "emote-sicklycute-sing-fast",
-    "duration": 11
+    "duration": 7.5
   },
   {
     "name": "slowsing",
     "id": "emote-sicklycute-sing-slow",
-    "duration": 10
+    "duration": 7.9
   },
   {
     "name": "yesemote",
     "id": "emote-yes",
-    "duration": 1.9
+    "duration": 1.8
   },
   {
     "name": "ibelieveicanfly",
@@ -127,22 +127,22 @@
   {
     "name": "thewave",
     "id": "emote-wave",
-    "duration": 2.5
+    "duration": 2.4
   },
   {
     "name": "think",
     "id": "emote-think",
-    "duration": 3.7
+    "duration": 3.9
   },
   {
     "name": "theatrical",
     "id": "emote-theatrical",
-    "duration": 8.6
+    "duration": 9.39
   },
   {
     "name": "tapdance",
     "id": "emote-tapdance",
-    "duration": 11.1
+    "duration": 11.15
   },
   {
     "name": "superrun",
@@ -1367,7 +1367,7 @@
   {
     "name": "shyidle",
     "id": "idle-loop-shy",
-    "duration": 16.5
+    "duration": 15.9
   },
   {
     "name": "emote-wink-star",

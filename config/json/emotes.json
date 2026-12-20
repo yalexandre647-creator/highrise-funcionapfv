@@ -982,42 +982,42 @@
   {
     "name": "teleporting",
     "id": "emote-teleporting",
-    "duration": 11.5
+    "duration": 12.4
   },
   {
     "name": "touch",
     "id": "dance-touch",
-    "duration": 11.3
+    "duration": 10.6
   },
   {
     "name": "airguitar",
     "id": "idle-guitar",
-    "duration": 13.5
+    "duration": 12.2
   },
   {
     "name": "thisisforyou",
     "id": "emote-gift",
-    "duration": 4.5
+    "duration": 3.8
   },
   {
     "name": "pushit",
     "id": "dance-employee",
-    "duration": 6.5
+    "duration": 6.4
   },
   {
     "name": "sweetsmooch",
     "id": "emote-kissing",
-    "duration": 5
+    "duration": 5.3
   },
   {
     "name": "tiktok11",
     "id": "dance-tiktok11",
-    "duration": 9.2
+    "duration": 8.7
   },
   {
     "name": "cutesalute",
     "id": "emote-cutesalute",
-    "duration": 2.4
+    "duration": 2.7
   },
   {
     "name": "salut",
@@ -1042,32 +1042,32 @@
   {
     "name": "runvertical",
     "id": "run-vertical",
-    "duration": 1
+    "duration": 1.6
   },
   {
     "name": "disappointed",
     "id": "emote-receive-disappointed",
-    "duration": 5.3
+    "duration": 5.6
   },
   {
     "name": "walkvertical",
     "id": "walk-vertical",
-    "duration": 1
+    "duration": 1.2
   },
   {
     "name": "confused2",
     "id": "emote-confused2",
-    "duration": 7.1
+    "duration": 8.0
   },
   {
     "name": "mine",
     "id": "mining-mine",
-    "duration": 3
+    "duration": 3.7
   },
   {
     "name": "miningsuccess",
     "id": "mining-success",
-    "duration": 2.5
+    "duration": 3.35
   },
   {
     "name": "miningfail",
@@ -1077,7 +1077,7 @@
   {
     "name": "fishingpull",
     "id": "fishing-pull",
-    "duration": 1
+    "duration": 5.0
   },
   {
     "name": "fishing",
@@ -1097,7 +1097,7 @@
   {
     "name": "hipshake",
     "id": "dance-hipshake",
-    "duration": 12
+    "duration": 11.9
   },
   {
     "name": "fruity",

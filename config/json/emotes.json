@@ -907,32 +907,32 @@
   {
     "name": "iceskating",
     "id": "emote-iceskating",
-    "duration": 7
+    "duration": 7.7
   },
   {
     "name": "surprisebig",
     "id": "emote-pose6",
-    "duration": 5
+    "duration": 5.8
   },
   {
     "name": "celebrationstep",
     "id": "emote-celebrationstep",
-    "duration": 3
+    "duration": 3.7
   },
   {
     "name": "creepycute",
     "id": "emote-creepycute",
-    "duration": 7.3
+    "duration": 7.9
   },
   {
     "name": "frustrated",
     "id": "emote-frustrated",
-    "duration": 5.6
+    "duration": 6.2
   },
   {
     "name": "pose10",
     "id": "emote-pose10",
-    "duration": 3.5
+    "duration": 4.3
   },
   {
     "name": "sitrelaxed",
@@ -942,7 +942,7 @@
   {
     "name": "laidback",
     "id": "sit-open",
-    "duration": 26
+    "duration": 25.2
   },
   {
     "name": "stargaze",

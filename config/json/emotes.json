@@ -152,7 +152,7 @@
   {
     "name": "superpunch",
     "id": "emote-superpunch",
-    "duration": 3.8
+    "duration": 3.88
   },
   {
     "name": "sumofight",
@@ -172,17 +172,17 @@
   {
     "name": "snowballfight",
     "id": "emote-snowball",
-    "duration": 4.6
+    "duration": 5.15
   },
   {
     "name": "snowangel",
     "id": "emote-snowangel",
-    "duration": 5.5
+    "duration": 6.05
   },
   {
     "name": "handshake",
     "id": "emote-secrethandshake",
-    "duration": 3.9
+    "duration": 4.0
   },
   {
     "name": "sad",
@@ -212,7 +212,7 @@
   {
     "name": "rainbow",
     "id": "emote-rainbow",
-    "duration": 2.8
+    "duration": 4.15
   },
   {
     "name": "proposing",
@@ -222,7 +222,7 @@
   {
     "name": "peekaboo",
     "id": "emote-peekaboo",
-    "duration": 3.6
+    "duration": 3.8
   },
   {
     "name": "peace",
@@ -237,17 +237,17 @@
   {
     "name": "no",
     "id": "emote-no",
-    "duration": 2.3
+    "duration": 2.8
   },
   {
     "name": "ninjarun",
     "id": "emote-ninjarun",
-    "duration": 4.8
+    "duration": 4.85
   },
   {
     "name": "nightfever",
     "id": "emote-nightfever",
-    "duration": 5.5
+    "duration": 6.0
   },
   {
     "name": "monsterfail",
@@ -257,12 +257,12 @@
   {
     "name": "model",
     "id": "emote-model",
-    "duration": 5.9
+    "duration": 6.4
   },
   {
     "name": "model strut",
     "id": "emote-modelwalk",
-    "duration": 10.0
+    "duration": 9.5
   },
   {
     "name": "levelup",
@@ -272,17 +272,17 @@
   {
     "name": "amused",
     "id": "emote-laughing2",
-    "duration": 5.1
+    "duration": 5.6
   },
   {
     "name": "laugh",
     "id": "emote-laughing",
-    "duration": 2.5
+    "duration": 2.8
   },
   {
     "name": "kiss",
     "id": "emote-kiss",
-    "duration": 2.4
+    "duration": 2.6
   },
   {
     "name": "superkick",

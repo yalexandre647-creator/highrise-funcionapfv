@@ -1107,12 +1107,12 @@
   {
     "name": "cheer",
     "id": "dance-cheerleader",
-    "duration": 11.5
+    "duration": 13.95
   },
   {
     "name": "magnetic",
     "id": "dance-tiktok14",
-    "duration": 10.5
+    "duration": 9.6
   },
   {
     "name": "fairytwirl",
@@ -1122,12 +1122,12 @@
   {
     "name": "fairyfloat",
     "id": "idle-floating",
-    "duration": 26.1
+    "duration": 25.1
   },
   {
     "name": "karma",
     "id": "dance-wild",
-    "duration": 20
+    "duration": 14.0
   },
   {
     "name": "moonlithowl",
@@ -1142,7 +1142,7 @@
   {
     "name": "trampoline",
     "id": "emote-trampoline",
-    "duration": 15
+    "duration": 5.5
   },
   {
     "name": "launch",
@@ -1152,7 +1152,7 @@
   {
     "name": "stargazing",
     "id": "emote-stargazer",
-    "duration": 6.5
+    "duration": 7.1
   },
   {
     "name": "hotcocoa",
@@ -1167,7 +1167,7 @@
   {
     "name": "groundsit",
     "id": "emote-pose-sit",
-    "duration": 6
+    "duration": 11.0
   },
   {
     "name": "coolstand",

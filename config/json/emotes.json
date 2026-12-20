@@ -602,7 +602,7 @@
   {
     "name": "russian",
     "id": "dance-russian",
-    "duration": 9.6
+    "duration": 9.5
   },
   {
     "name": "pennywise",
@@ -612,12 +612,12 @@
   {
     "name": "orangejuicedance",
     "id": "dance-orangejustice",
-    "duration": 6.5
+    "duration": 1.55
   },
   {
     "name": "rockout",
     "id": "dance-metal",
-    "duration": 15.1
+    "duration": 14.14
   },
   {
     "name": "macarena",
@@ -627,17 +627,17 @@
   {
     "name": "handsintheair",
     "id": "dance-handsup",
-    "duration": 22.3
+    "duration": 21.3
   },
   {
     "name": "duckwalk",
     "id": "dance-duckwalk",
-    "duration": 11.7
+    "duration": 10.4
   },
   {
     "name": "kpopdance",
     "id": "dance-blackpink",
-    "duration": 6.4
+    "duration": 6.7
   },
   {
     "name": "pushups",
@@ -647,12 +647,12 @@
   {
     "name": "hyped",
     "id": "emote-hyped",
-    "duration": 7
+    "duration": 6.7
   },
   {
     "name": "jinglebell",
     "id": "dance-jinglebell",
-    "duration": 10.6
+    "duration": 10.68
   },
   {
     "name": "nervous",
@@ -677,7 +677,7 @@
   {
     "name": "dancezombie",
     "id": "dance-zombie",
-    "duration": 12.9
+    "duration": 12.05
   },
   {
     "name": "ghost",
@@ -692,17 +692,17 @@
   {
     "name": "swordfight",
     "id": "emote-swordfight",
-    "duration": 5.3
+    "duration": 5.8
   },
   {
     "name": "timejump",
     "id": "emote-timejump",
-    "duration": 3.5
+    "duration": 4.0
   },
   {
     "name": "snake",
     "id": "emote-snake",
-    "duration": 4.7
+    "duration": 5.2
   },
   {
     "name": "heartfingers",
@@ -732,32 +732,32 @@
   {
     "name": "float",
     "id": "emote-float",
-    "duration": 8.1
+    "duration": 8.6
   },
   {
     "name": "telekinesis",
     "id": "emote-telekinesis",
-    "duration": 9.6
+    "duration": 10.1
   },
   {
     "name": "sexydance",
     "id": "dance-sexy",
-    "duration": 12.3
+    "duration": 11.3
   },
   {
     "name": "puppet",
     "id": "emote-puppet",
-    "duration": 16.3
+    "duration": 16.55
   },
   {
     "name": "fighteridle",
     "id": "idle-fighter",
-    "duration": 17.2
+    "duration": 17.5
   },
   {
     "name": "penguindance",
     "id": "dance-pinguin",
-    "duration": 10.8
+    "duration": 10.55
   },
   {
     "name": "creepypuppet",

@@ -302,12 +302,12 @@
   {
     "name": "jetpack",
     "id": "emote-jetpack",
-    "duration": 16.8
+    "duration": 17.1
   },
   {
     "name": "hugyourself",
     "id": "emote-hugyourself",
-    "duration": 5
+    "duration": 5.3
   },
   {
     "name": "sweating",
@@ -317,32 +317,32 @@
   {
     "name": "hello",
     "id": "emote-hello",
-    "duration": 2.5
+    "duration": 3.0
   },
   {
     "name": "harlemshake",
     "id": "emote-harlemshake",
-    "duration": 13.6
+    "duration": 12.6
   },
   {
     "name": "happy",
     "id": "emote-happy",
-    "duration": 3.5
+    "duration": 3.7
   },
   {
     "name": "handstand",
     "id": "emote-handstand",
-    "duration": 4
+    "duration": 4.1
   },
   {
     "name": "greedyemote",
     "id": "emote-greedy",
-    "duration": 4.2
+    "duration": 4.7
   },
   {
     "name": "moonwalk",
     "id": "emote-gordonshuffle",
-    "duration": 8.1
+    "duration": 8.3
   },
   {
     "name": "ghostfloat",
@@ -352,7 +352,7 @@
   {
     "name": "gangnamstyle",
     "id": "emote-gangnam",
-    "duration": 7.3
+    "duration": 7.1
   },
   {
     "name": "faint",
@@ -367,12 +367,12 @@
   {
     "name": "fall",
     "id": "emote-fail1",
-    "duration": 5.6
+    "duration": 5.9
   },
   {
     "name": "facepalm",
     "id": "emote-exasperatedb",
-    "duration": 2.7
+    "duration": 3.1
   },
   {
     "name": "exasperated",
@@ -392,7 +392,7 @@
   {
     "name": "blastoff",
     "id": "emote-disappear",
-    "duration": 6.2
+    "duration": 6.7
   },
   {
     "name": "faintdrop",
@@ -402,27 +402,27 @@
   {
     "name": "collapse",
     "id": "emote-death2",
-    "duration": 4.9
+    "duration": 5.2
   },
   {
     "name": "revival",
     "id": "emote-death",
-    "duration": 6.6
+    "duration": 6.9
   },
   {
     "name": "dab",
     "id": "emote-dab",
-    "duration": 2.7
+    "duration": 3.7
   },
   {
     "name": "curtsy",
     "id": "emote-curtsy",
-    "duration": 2.2
+    "duration": 2.7
   },
   {
     "name": "confusion",
     "id": "emote-confused",
-    "duration": 8.1
+    "duration": 8.6
   },
   {
     "name": "cold",
@@ -432,22 +432,22 @@
   {
     "name": "charging",
     "id": "emote-charging",
-    "duration": 7.6
+    "duration": 8.6
   },
   {
     "name": "bunnyhop",
     "id": "emote-bunnyhop",
-    "duration": 12.4
+    "duration": 11.85
   },
   {
     "name": "bow",
     "id": "emote-bow",
-    "duration": 2.8
+    "duration": 3.3
   },
   {
     "name": "boo",
     "id": "emote-boo",
-    "duration": 4.5
+    "duration": 5.0
   },
   {
     "name": "homerun",

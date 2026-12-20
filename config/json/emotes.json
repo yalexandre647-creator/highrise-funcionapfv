@@ -607,7 +607,7 @@
   {
     "name": "pennywise",
     "id": "dance-pennywise",
-    "duration": 0.7
+    "duration": 1.7
   },
   {
     "name": "orangejuicedance",
@@ -997,7 +997,7 @@
   {
     "name": "thisisforyou",
     "id": "emote-gift",
-    "duration": 3.8
+    "duration": 5.8
   },
   {
     "name": "pushit",

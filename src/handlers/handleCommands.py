@@ -81,18 +81,22 @@ class CommandHandler:
                 )
                 return
 
-        if message.strip().lower() != "stop":
-            cooldown = getattr(command, "cooldown", 0)
+        cooldown = getattr(command, "cooldown", 0)
+
+        if cooldown > 0 and message.strip().lower() != "stop":
+            now = time.monotonic()
             user_id = user.id
             cooldown_key = command.name
 
-            if cooldown_key not in self.cooldowns:
-                self.cooldowns[cooldown_key] = {}
-
-            remaining_time = (
-                self.cooldowns[cooldown_key].get(user_id, 0)
-                - time.time()
+            records = self.cooldowns.setdefault(
+                cooldown_key, {}
             )
+
+            for player_id, expires in list(records.items()):
+                if expires <= now:
+                    records.pop(player_id, None)
+
+            remaining_time = records.get(user_id, 0) - now
 
             if remaining_time > 0:
                 await self.bot.highrise.send_whisper(
@@ -101,8 +105,10 @@ class CommandHandler:
                 )
                 return
 
-            self.cooldowns[cooldown_key][user_id] = (
-                time.time() + cooldown
-            )
+            records[user_id] = now + cooldown
 
         await command.execute(user, args, message)
+
+    def clear_user_cooldowns(self, user_id):
+        for records in self.cooldowns.values():
+            records.pop(user_id, None)

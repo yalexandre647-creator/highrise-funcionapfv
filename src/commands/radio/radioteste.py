@@ -1,4 +1,4 @@
-from src.radio import get_station, get_tracks
+from src.radio import request
 
 
 class Command:
@@ -14,31 +14,28 @@ class Command:
             return
 
         try:
-            station = await get_station()
-            tracks = await get_tracks()
-
-            print(
-                f"[RADIO] Estação: {station}",
-                flush=True
+            result = await request(
+                "GET",
+                "/api/stations"
             )
 
             print(
-                f"[RADIO] Músicas: {tracks}",
+                f"[RADIO AUTH] {result}",
                 flush=True
             )
 
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Conexão com Wavecast realizada!"
+                "Consulta realizada com sucesso!"
             )
 
         except Exception as e:
             print(
-                f"[RADIO] Erro: {e}",
+                f"[RADIO AUTH] Erro: {e}",
                 flush=True
             )
 
             await self.bot.highrise.send_whisper(
                 user.id,
-                f"Erro na rádio: {e}"
+                f"Erro: {e}"
             )

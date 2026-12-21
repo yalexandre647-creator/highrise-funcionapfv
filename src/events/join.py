@@ -6,10 +6,14 @@ async def on_join(bot, user: User) -> None:
     if loggers.joins:
         print(f"User joined: {user.username}:{user.id}")
 
+    emote_command = bot.command_handler.commands.get("emote")
+    total = len(emote_command.emotes)
+
     await bot.highrise.chat(
-        f"""{user.username} 👋 <#DDA0DD><b>Opa! Seja muito bem-vindo(a) ao Café Público! 💜
-🤖 <#FFFFFF>Quer conversar comigo? Use <#FFD700>!<#FFFFFF> antes da pergunta.
-💃 <#FFFFFF>Temos <#DDA0DD>282 emotes<#FFFFFF>! Use o número (1 a 282) ou o nome.
-🛑 <#FF5555>Digite STOP para parar seu emote.
-☕ <#FFD700>Divirta-se e aproveite a estadia!"""
+        f"""<#DDA0DD>👋 Bem-vindo(a), @{user.username}! 💜
+<#FFFFFF>💃 Emotes: 1 a {total} ou pelo nome.
+📋 /lista — Ver todos os emotes.
+<#DDA0DD>👥 /grupo — Dançar junto.
+<#FFFFFF>🛑 STOP — Parar o emote.
+🤖 Use ! para conversar comigo."""
     )

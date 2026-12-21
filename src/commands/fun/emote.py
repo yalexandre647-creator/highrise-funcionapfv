@@ -10,6 +10,10 @@ class Command:
         self.description = "Execute emotes individually or in groups"
         self.cooldown = 0
 
+        self.emotes = []
+        self.emotes_by_name = {}
+        self.load_emotes()
+
         self.active_loops = {}
         self.active_emotes = {}
         self.pending_restarts = {}

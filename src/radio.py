@@ -1,0 +1,72 @@
+import os
+import json
+import asyncio
+import urllib.request
+import urllib.error
+
+
+BASE_URL = "https://dj.sparko-lab.com"
+API_KEY = os.getenv("WAVECAST_API_KEY")
+STATION_ID = os.getenv("WAVECAST_STATION_ID")
+
+
+def _request(method, path, data=None):
+    if not API_KEY or not STATION_ID:
+        raise RuntimeError(
+            "Wavecast não configurado."
+        )
+
+    headers = {
+        "X-API-Key": API_KEY,
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+    }
+
+    body = None
+
+    if data is not None:
+        body = json.dumps(data).encode("utf-8")
+
+    request = urllib.request.Request(
+        BASE_URL + path,
+        data=body,
+        headers=headers,
+        method=method
+    )
+
+    with urllib.request.urlopen(
+        request, timeout=15
+    ) as response:
+        content = response.read()
+
+        if not content:
+            return {}
+
+        return json.loads(content)
+
+
+async def request(method, path, data=None):
+    return await asyncio.to_thread(
+        _request, method, path, data
+    )
+
+
+async def get_station():
+    return await request(
+        "GET",
+        f"/api/stations/{STATION_ID}"
+    )
+
+
+async def get_tracks():
+    return await request(
+        "GET",
+        f"/api/stations/{STATION_ID}/tracks"
+    )
+
+
+async def now_playing():
+    return await request(
+        "GET",
+        f"/api/radio/now-playing/{STATION_ID}"
+    )

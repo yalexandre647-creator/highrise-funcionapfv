@@ -1,4 +1,4 @@
-from src.radio import request
+from src.radio import request, STATION_ID
 
 
 class Command:
@@ -15,23 +15,28 @@ class Command:
 
         try:
             result = await request(
-                "GET",
-                "/api/stations"
+                "POST",
+                f"/api/stations/{STATION_ID}/tracks",
+                {
+                    "sourceType": "direct",
+                    "sourceUrl": "https://example.com/stream.mp3",
+                    "title": "My Stream"
+                }
             )
 
             print(
-                f"[RADIO AUTH] {result}",
+                f"[RADIO TESTE] {result}",
                 flush=True
             )
 
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Consulta realizada com sucesso!"
+                "Teste realizado com sucesso!"
             )
 
         except Exception as e:
             print(
-                f"[RADIO AUTH] Erro: {e}",
+                f"[RADIO TESTE] Erro: {e}",
                 flush=True
             )
 

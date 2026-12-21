@@ -33,6 +33,11 @@ async def on_chat(bot, user: User, message: str) -> None:
         await bot.command_handler.handle_command(user, command)
         return
 
+    # Comandos com prefixo /
+    if message.lstrip().startswith(config.prefix):
+        await bot.command_handler.handle_command(user, message)
+        return
+
     # Executar emotes
     try:
         with open("config/json/emotes.json", "r", encoding="utf-8") as f:
@@ -47,7 +52,3 @@ async def on_chat(bot, user: User, message: str) -> None:
 
     except (FileNotFoundError, json.JSONDecodeError, KeyError, TypeError) as e:
         print(f"Error loading emotes: {e}")
-
-    # Comandos com prefixo /
-    if message.lstrip().startswith(config.prefix):
-        await bot.command_handler.handle_command(user, message)

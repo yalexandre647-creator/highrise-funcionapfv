@@ -6,6 +6,9 @@ async def on_leave(bot, user: User) -> None:
     if loggers.leave:
         print(f"User Left: {user.username}:{user.id}")
 
+    # Limpar cooldowns do jogador
+    bot.command_handler.clear_user_cooldowns(user.id)
+
     # Encerrar emotes do jogador
     emote_command = bot.command_handler.commands.get("emote")
 

@@ -89,3 +89,19 @@ async def now_playing():
         "GET",
         f"/api/radio/now-playing/{STATION_ID}"
     )
+
+async def add_youtube_track(
+    video_id, title, author, duration
+):
+    return await request(
+        "POST",
+        f"/api/stations/{STATION_ID}/tracks",
+        {
+            "sourceType": "youtube",
+            "youtubeId": video_id,
+            "title": title,
+            "author": author,
+            "duration": duration
+        }
+    )
+    

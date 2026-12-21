@@ -40,11 +40,14 @@ class Command:
         ) as f:
             emotes = json.load(f)
 
-        self.emotes = emotes
+        self.emotes = [
+            emote for emote in emotes
+            if not emote.get("disabled", False)
+        ]
 
         self.emotes_by_name = {
             emote["name"].lower(): emote
-            for emote in emotes
+            for emote in self.emotes
         }
 
     def find_emote(self, command):

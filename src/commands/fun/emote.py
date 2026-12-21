@@ -7,17 +7,56 @@ class Command:
     def __init__(self, bot):
         self.bot = bot
         self.name = "emote"
-        self.description = "Execute emotes by name or number in a loop"
+        self.description = "Execute emotes individually or in groups"
         self.cooldown = 0
+
         self.active_loops = {}
         self.active_emotes = {}
         self.pending_restarts = {}
         self.movement_tasks = {}
 
+        # Sistema de grupos
+        self.active_groups = {}
+        self.user_groups = {}
+        self.group_counter = 0
+        self.max_group_members = 10
+
+        # Controle de movimentação dos grupos
+        self.group_paused = set()
+        self.group_movement_tasks = {}
+
         if not hasattr(self.bot, "emote_adjustments"):
             self.bot.emote_adjustments = {}
 
+    def find_emote(self, command):
+        command = command.strip().lower()
+
+        with open(
+            "config/json/emotes.json",
+            "r",
+            encoding="utf-8"
+        ) as f:
+            emotes = json.load(f)
+
+        if command.isdigit():
+            index = int(command) - 1
+
+            if 0 <= index < len(emotes):
+                return emotes[index]
+
+            return None
+
+        return next(
+            (
+                emote for emote in emotes
+                if emote["name"].lower() == command
+            ),
+            None
+        )
+
     async def stop_loop(self, user_id):
+        await self.leave_group(user_id)
+
         self.active_emotes.pop(user_id, None)
 
         pending = self.pending_restarts.pop(user_id, None)
@@ -26,6 +65,7 @@ class Command:
         for task in (pending, movement):
             if task and task is not asyncio.current_task():
                 task.cancel()
+
                 try:
                     await task
                 except asyncio.CancelledError:
@@ -38,12 +78,255 @@ class Command:
 
         if task and not task.done():
             task.cancel()
+
             try:
                 await task
             except asyncio.CancelledError:
                 pass
 
+    async def leave_group(self, user_id):
+        group_id = self.user_groups.pop(user_id, None)
+
+        self.group_paused.discard(user_id)
+
+        movement = self.group_movement_tasks.pop(
+            user_id, None
+        )
+
+        if movement and movement is not asyncio.current_task():
+            movement.cancel()
+
+            try:
+                await movement
+            except asyncio.CancelledError:
+                pass
+
+        if group_id is None:
+            return
+
+        group = self.active_groups.get(group_id)
+
+        if group is None:
+            return
+
+        group["members"].discard(user_id)
+
+        if not group["members"]:
+            self.active_groups.pop(group_id, None)
+
+            task = group.get("task")
+
+            if task and task is not asyncio.current_task():
+                task.cancel()
+
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
+
+    async def create_group(self, user_ids, emote_id, duration):
+        members = list(dict.fromkeys(user_ids))
+
+        if not members:
+            return None
+
+        if len(members) > self.max_group_members:
+            return None
+
+        for user_id in members:
+            await self.stop_loop(user_id)
+
+        self.group_counter += 1
+        group_id = self.group_counter
+
+        group = {
+            "emote_id": emote_id,
+            "duration": float(duration),
+            "members": set(members),
+            "task": None
+        }
+
+        self.active_groups[group_id] = group
+
+        for user_id in members:
+            self.user_groups[user_id] = group_id
+
+        group["task"] = asyncio.create_task(
+            self.group_loop(group_id)
+        )
+
+        return group_id
+
+    async def join_group(self, user_id, group_id):
+        group = self.active_groups.get(group_id)
+
+        if group is None:
+            return False
+
+        if self.user_groups.get(user_id) == group_id:
+            return True
+
+        if len(group["members"]) >= self.max_group_members:
+            return False
+
+        await self.stop_loop(user_id)
+
+        group = self.active_groups.get(group_id)
+
+        if group is None:
+            return False
+
+        if len(group["members"]) >= self.max_group_members:
+            return False
+
+        group["members"].add(user_id)
+        self.user_groups[user_id] = group_id
+
+        return True
+
+    async def send_group_emote(
+        self, group_id, user_id, emote_id
+    ):
+        if self.user_groups.get(user_id) != group_id:
+            return
+
+        if user_id in self.group_paused:
+            return
+
+        try:
+            await self.bot.highrise.send_emote(
+                emote_id, user_id
+            )
+
+        except asyncio.CancelledError:
+            raise
+
+        except Exception as e:
+            print(f"[GROUP] Erro no emote de {user_id}: {e}")
+
+    async def group_loop(self, group_id):
+        try:
+            while True:
+                group = self.active_groups.get(group_id)
+
+                if group is None or not group["members"]:
+                    return
+
+                start_time = asyncio.get_running_loop().time()
+
+                emote_id = group["emote_id"]
+                duration = group["duration"]
+
+                members = [
+                    user_id
+                    for user_id in group["members"]
+                    if user_id not in self.group_paused
+                ]
+
+                if members:
+                    await asyncio.gather(
+                        *(
+                            self.send_group_emote(
+                                group_id,
+                                user_id,
+                                emote_id
+                            )
+                            for user_id in members
+                        )
+                    )
+
+                elapsed = (
+                    asyncio.get_running_loop().time()
+                    - start_time
+                )
+
+                adjustment = self.bot.emote_adjustments.get(
+                    emote_id, 0.0
+                )
+
+                wait_time = max(
+                    duration + adjustment - elapsed,
+                    0.10
+                )
+
+                await asyncio.sleep(wait_time)
+
+        except asyncio.CancelledError:
+            pass
+
+        finally:
+            group = self.active_groups.get(group_id)
+
+            if group and group["task"] is asyncio.current_task():
+                self.active_groups.pop(group_id, None)
+
+                for user_id in group["members"]:
+                    if self.user_groups.get(user_id) == group_id:
+                        self.user_groups.pop(user_id, None)
+                        self.group_paused.discard(user_id)
+
+                        movement = self.group_movement_tasks.pop(
+                            user_id, None
+                        )
+
+                        if movement:
+                            movement.cancel()
+
+    def restart_group_on_move(self, user_id):
+        first_move = user_id not in self.group_paused
+
+        self.group_paused.add(user_id)
+
+        previous = self.group_movement_tasks.pop(
+            user_id, None
+        )
+
+        if previous and not previous.done():
+            previous.cancel()
+
+        self.group_movement_tasks[user_id] = asyncio.create_task(
+            self.resume_group_after_move(
+                user_id, first_move
+            )
+        )
+
+    async def resume_group_after_move(
+        self, user_id, first_move
+    ):
+        try:
+            if first_move:
+                try:
+                    await self.bot.highrise.send_emote(
+                        "idle", user_id
+                    )
+                except Exception as e:
+                    print(f"[GROUP MOVEMENT] Erro: {e}")
+
+            await asyncio.sleep(2.0)
+
+            if (
+                self.group_movement_tasks.get(user_id)
+                is asyncio.current_task()
+            ):
+                self.group_paused.discard(user_id)
+
+        except asyncio.CancelledError:
+            pass
+
+        finally:
+            if (
+                self.group_movement_tasks.get(user_id)
+                is asyncio.current_task()
+            ):
+                self.group_movement_tasks.pop(user_id, None)
+
     def restart_on_move(self, user_id):
+        # Movimentação de participante de grupo
+        if user_id in self.user_groups:
+            self.restart_group_on_move(user_id)
+            return
+
+        # Movimentação de emote individual
         if user_id not in self.active_emotes:
             return
 
@@ -74,7 +357,7 @@ class Command:
             raise
 
         except Exception as e:
-            print(f"[MOVEMENT] Erro no Posh: {e}")
+            print(f"[MOVEMENT] Erro no idle: {e}")
 
     async def restart_after_move(self, user_id):
         try:
@@ -113,9 +396,14 @@ class Command:
             while True:
                 start_time = asyncio.get_running_loop().time()
 
-                await self.bot.highrise.send_emote(emote_id, user_id)
+                await self.bot.highrise.send_emote(
+                    emote_id, user_id
+                )
 
-                elapsed = asyncio.get_running_loop().time() - start_time
+                elapsed = (
+                    asyncio.get_running_loop().time()
+                    - start_time
+                )
 
                 current_duration = self.active_emotes.get(
                     user_id, (emote_id, duration)
@@ -126,7 +414,8 @@ class Command:
                 )
 
                 wait_time = max(
-                    current_duration + adjustment - elapsed, 0.10
+                    current_duration + adjustment - elapsed,
+                    0.10
                 )
 
                 await asyncio.sleep(wait_time)
@@ -155,32 +444,15 @@ class Command:
             await self.bot.highrise.send_whisper(
                 user.id, "Emote loop stopped."
             )
+
             return
 
-        emotes_file = "config/json/emotes.json"
-
-        with open(emotes_file, "r", encoding="utf-8") as f:
-            emotes = json.load(f)
-
-        selected_emote = None
-
-        if command.isdigit():
-            index = int(command) - 1
-
-            if 0 <= index < len(emotes):
-                selected_emote = emotes[index]
-        else:
-            selected_emote = next(
-                (
-                    emote for emote in emotes
-                    if emote["name"].lower() == command
-                ),
-                None
-            )
+        selected_emote = self.find_emote(command)
 
         if selected_emote is None:
             await self.bot.highrise.send_whisper(
-                user.id, "Emote not found. Check the name or number."
+                user.id,
+                "Emote not found. Check the name or number."
             )
             return
 

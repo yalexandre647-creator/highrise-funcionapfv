@@ -34,15 +34,33 @@ def _request(method, path, data=None):
         method=method
     )
 
-    with urllib.request.urlopen(
-        request, timeout=15
-    ) as response:
-        content = response.read()
+    try:
+        with urllib.request.urlopen(
+            request, timeout=15
+        ) as response:
+            content = response.read()
 
-        if not content:
-            return {}
+            if not content:
+                return {}
 
-        return json.loads(content)
+            return json.loads(content)
+
+    except urllib.error.HTTPError as e:
+        details = e.read().decode(
+            "utf-8", errors="replace"
+        )
+
+        print(
+            f"[WAVECAST] Endpoint: {path}",
+            flush=True
+        )
+
+        print(
+            f"[WAVECAST] HTTP {e.code}: {details[:1500]}",
+            flush=True
+        )
+
+        raise
 
 
 async def request(method, path, data=None):

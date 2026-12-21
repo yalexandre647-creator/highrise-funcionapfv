@@ -392,13 +392,36 @@ class Command:
                 self.pending_restarts.pop(user_id, None)
 
     async def emote_loop(self, user_id, emote_id, duration):
+        failures = 0
+
         try:
             while True:
                 start_time = asyncio.get_running_loop().time()
 
-                await self.bot.highrise.send_emote(
-                    emote_id, user_id
-                )
+                try:
+                    await self.bot.highrise.send_emote(
+                        emote_id, user_id
+                    )
+
+                    failures = 0
+
+                except asyncio.CancelledError:
+                    raise
+
+                except Exception as e:
+                    failures += 1
+
+                    print(
+                        f"[EMOTE] Falha {failures}/3 "
+                        f"| {user_id} | {emote_id} | {e}",
+                        flush=True
+                    )
+
+                    if failures >= 3:
+                        return
+
+                    await asyncio.sleep(2.0)
+                    continue
 
                 elapsed = (
                     asyncio.get_running_loop().time()

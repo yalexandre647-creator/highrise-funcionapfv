@@ -1,8 +1,67 @@
-import asyncio
+import os
 import json
-import shutil
+import asyncio
+import urllib.request
+import urllib.parse
+import http.cookiejar
 
-from src.radio import BASE_URL, API_KEY, STATION_ID
+
+BASE_URL = "https://dj.sparko-lab.com"
+
+
+def testar_login():
+    username = os.getenv("WAVECAST_USERNAME")
+    password = os.getenv("WAVECAST_PASSWORD")
+
+    if not username or not password:
+        raise RuntimeError("Credenciais não configuradas.")
+
+    cookies = http.cookiejar.CookieJar()
+
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(cookies)
+    )
+
+    opener.addheaders = [
+        ("User-Agent", "XD-Radio-Bot/1.0"),
+        ("Accept", "application/json")
+    ]
+
+    with opener.open(
+        BASE_URL + "/api/auth/csrf",
+        timeout=15
+    ) as response:
+        csrf = json.loads(response.read())["csrfToken"]
+
+    data = urllib.parse.urlencode({
+        "username": username,
+        "password": password,
+        "rememberMe": "true",
+        "csrfToken": csrf,
+        "callbackUrl": BASE_URL,
+        "json": "true"
+    }).encode("utf-8")
+
+    request = urllib.request.Request(
+        BASE_URL + "/api/auth/callback/credentials",
+        data=data,
+        headers={
+            "Content-Type":
+                "application/x-www-form-urlencoded"
+        },
+        method="POST"
+    )
+
+    with opener.open(request, timeout=15):
+        pass
+
+    with opener.open(
+        BASE_URL + "/api/auth/session",
+        timeout=15
+    ) as response:
+        session = json.loads(response.read())
+
+    return bool(session.get("user"))
 
 
 class Command:
@@ -11,65 +70,36 @@ class Command:
         self.name = "radioteste"
         self.aliases = []
         self.permissions = []
-        self.cooldown = 0
+        self.cooldown = 30
 
     async def execute(self, user, args, message):
         if user.username.lower() != "xd_yago":
             return
 
         try:
-            if not shutil.which("curl"):
-                raise RuntimeError(
-                    "CURL não instalado no Render."
-                )
-
-            if not API_KEY:
-                raise RuntimeError(
-                    "Chave API não encontrada."
-                )
-
-            data = json.dumps({
-                "sourceType": "direct",
-                "sourceUrl": "https://example.com/stream.mp3",
-                "title": "My Stream"
-            })
-
-            process = await asyncio.create_subprocess_exec(
-                "curl",
-                "--silent",
-                "--show-error",
-                "--max-time", "20",
-                "--request", "POST",
-                f"{BASE_URL}/api/stations/{STATION_ID}/tracks",
-                "--header", "Content-Type: application/json",
-                "--header", f"X-API-Key: {API_KEY}",
-                "--header", "User-Agent: XD-Radio-Bot/1.0",
-                "--data", data,
-                "--write-out", "\nHTTP %{http_code}\n",
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE
+            success = await asyncio.to_thread(
+                testar_login
             )
 
-            stdout, stderr = await process.communicate()
+            if success:
+                result = "Login Wavecast bem-sucedido!"
+            else:
+                result = "Sessão não autenticada."
 
-            print(
-                f"[CURL] {stdout.decode()[:1500]}",
-                flush=True
-            )
-
-            if stderr:
-                print(
-                    f"[CURL ERRO] {stderr.decode()[:500]}",
-                    flush=True
-                )
+            print(f"[WAVECAST] {result}", flush=True)
 
             await self.bot.highrise.send_whisper(
-                user.id,
-                "Teste CURL concluído. Confira os logs."
+                user.id, result
             )
 
         except Exception as e:
-            print(
-                f"[CURL ERRO] {e}",
-                flush=True
+            result = f"Erro no login: {type(e).__name__}"
+
+            if hasattr(e, "code"):
+                result += f" HTTP {e.code}"
+
+            print(f"[WAVECAST] {result}", flush=True)
+
+            await self.bot.highrise.send_whisper(
+                user.id, result
             )

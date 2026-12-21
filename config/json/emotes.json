@@ -1067,32 +1067,38 @@
   {
     "name": "miningsuccess",
     "id": "mining-success",
-    "duration": 3.35
+    "duration": 3.35,
+    "disabled": true
   },
   {
     "name": "miningfail",
     "id": "mining-fail",
-    "duration": 2.8
+    "duration": 2.8,
+    "disabled": true
   },
   {
     "name": "fishingpull",
     "id": "fishing-pull",
-    "duration": 5.0
+    "duration": 5.0,
+    "disabled": true
   },
   {
     "name": "fishing",
     "id": "fishing-idle",
-    "duration": 16
+    "duration": 16,
+    "disabled": true
   },
   {
     "name": "fishingcast",
     "id": "fishing-cast",
-    "duration": 1.5
+    "duration": 1.5,
+    "disabled": true
   },
   {
     "name": "catch",
     "id": "fishing-pull-small",
-    "duration": 4.0
+    "duration": 4.0,
+    "disabled": true
   },
   {
     "name": "hipshake",

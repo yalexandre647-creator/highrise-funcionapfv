@@ -112,7 +112,7 @@
   {
     "name": "slowsing",
     "id": "emote-sicklycute-sing-slow",
-    "duration": 7.9
+    "duration": 7.2
   },
   {
     "name": "yesemote",
@@ -1042,7 +1042,7 @@
   {
     "name": "runvertical",
     "id": "run-vertical",
-    "duration": 1.6
+    "duration": 0.6
   },
   {
     "name": "disappointed",
@@ -1092,7 +1092,7 @@
   {
     "name": "catch",
     "id": "fishing-pull-small",
-    "duration": 1
+    "duration": 4.0
   },
   {
     "name": "hipshake",

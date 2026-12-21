@@ -19,7 +19,8 @@ def _request(method, path, data=None):
     headers = {
         "X-API-Key": API_KEY,
         "Content-Type": "application/json",
-        "Accept": "application/json"
+        "Accept": "application/json",
+        "User-Agent": "XD-Radio-Bot/1.0"
     }
 
     body = None

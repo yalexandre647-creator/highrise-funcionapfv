@@ -1,4 +1,3 @@
-import json
 import math
 from highrise.models import User
 
@@ -20,26 +19,28 @@ class Command:
         if user.id != OWNER_ID:
             return
 
-        if not args or not args[0].isdigit():
+        if not args or not args[0].isdecimal():
             await self.bot.highrise.send_whisper(
                 user.id, "Use: /a 15 -0.5"
             )
             return
 
-        with open(
-            "config/json/emotes.json", "r", encoding="utf-8"
-        ) as f:
-            emotes = json.load(f)
+        emote_command = (
+            self.bot.command_handler.commands.get("emote")
+        )
 
-        index = int(args[0]) - 1
+        if not emote_command:
+            return
 
-        if not 0 <= index < len(emotes):
+        emote = emote_command.find_emote(args[0])
+
+        if not emote:
             await self.bot.highrise.send_whisper(
                 user.id, "Emote não encontrado."
             )
             return
 
-        emote = emotes[index]
+        index = int(args[0]) - 1
         emote_id = emote["id"]
         duration = float(emote["duration"])
 

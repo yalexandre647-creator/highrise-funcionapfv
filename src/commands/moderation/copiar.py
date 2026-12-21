@@ -1,5 +1,7 @@
 from highrise.models import User
-from config.config import permissions
+
+
+OWNER_ID = "634dc0002878f7dc55944959"
 
 
 class Command:
@@ -10,13 +12,19 @@ class Command:
         self.cooldown = 3
 
     async def execute(self, user: User, args: list, message: str):
-        if user.id not in permissions.owners:
+        print("[COPIAR] Comando recebido", flush=True)
+
+        if user.id != OWNER_ID:
             return
 
         try:
             response = await self.bot.highrise.get_user_outfit(user.id)
 
+            print("[COPIAR] Look encontrado", flush=True)
+
             await self.bot.highrise.set_outfit(response.outfit)
+
+            print("[COPIAR] Look aplicado", flush=True)
 
             await self.bot.highrise.chat(
                 "Pronto, pai! Agora somos gêmeos! 😂"
@@ -27,5 +35,5 @@ class Command:
 
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Não consegui copiar esse look. Verifique os itens."
+                f"Erro ao copiar: {e}"
             )

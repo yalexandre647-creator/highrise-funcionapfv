@@ -32,9 +32,7 @@ class Command:
         if not hasattr(self.bot, "emote_adjustments"):
             self.bot.emote_adjustments = {}
 
-    def find_emote(self, command):
-        command = command.strip().lower()
-
+    def load_emotes(self):
         with open(
             "config/json/emotes.json",
             "r",
@@ -42,21 +40,25 @@ class Command:
         ) as f:
             emotes = json.load(f)
 
-        if command.isdigit():
+        self.emotes = emotes
+
+        self.emotes_by_name = {
+            emote["name"].lower(): emote
+            for emote in emotes
+        }
+
+    def find_emote(self, command):
+        command = command.strip().lower()
+
+        if command.isdecimal():
             index = int(command) - 1
 
-            if 0 <= index < len(emotes):
-                return emotes[index]
+            if 0 <= index < len(self.emotes):
+                return self.emotes[index]
 
             return None
 
-        return next(
-            (
-                emote for emote in emotes
-                if emote["name"].lower() == command
-            ),
-            None
-        )
+        return self.emotes_by_name.get(command)
 
     async def stop_loop(self, user_id):
         await self.leave_group(user_id)

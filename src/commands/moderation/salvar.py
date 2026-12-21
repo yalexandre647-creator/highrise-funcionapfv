@@ -24,7 +24,7 @@ class Command:
     def __init__(self, bot):
         self.bot = bot
         self.name = "salvar"
-        self.description = "Salvar ajustes dos emotes no GitHub"
+        self.description = "Salvar tempos e desativacoes dos emotes"
         self.cooldown = 0
         self.saving = False
 
@@ -85,7 +85,7 @@ class Command:
             "PUT",
             token,
             {
-                "message": "Atualizar tempos dos emotes pelo bot [skip render]",
+                "message": "Atualizar emotes pelo bot [skip render]",
                 "content": encoded,
                 "sha": remote["sha"],
                 "branch": BRANCH
@@ -118,10 +118,14 @@ class Command:
             if value != 0
         }
 
-        if not adjustments:
+        pending = dict(
+            getattr(self.bot, "emote_disabled_pending", {})
+        )
+
+        if not adjustments and not pending:
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Nenhum ajuste para salvar."
+                "Nenhuma alteração para salvar."
             )
             return
 
@@ -137,41 +141,59 @@ class Command:
             updated = json.loads(json.dumps(original))
 
             durations = {}
-            count = 0
+            disabled_ids = set()
 
             for emote in updated:
                 emote_id = emote["id"]
 
-                if emote_id not in adjustments:
-                    continue
+                # Salvar ajustes de tempo
+                if emote_id in adjustments:
+                    duration = float(emote["duration"])
+                    adjustment = adjustments[emote_id]
 
-                duration = float(emote["duration"])
-                adjustment = adjustments[emote_id]
-
-                new_duration = round(
-                    duration + adjustment, 6
-                )
-
-                if (
-                    not math.isfinite(new_duration)
-                    or new_duration < 0.5
-                ):
-                    raise ValueError(
-                        f"Tempo inválido: {emote_id}"
+                    new_duration = round(
+                        duration + adjustment, 6
                     )
 
-                emote["duration"] = new_duration
-                durations[emote_id] = new_duration
-                count += 1
+                    if (
+                        not math.isfinite(new_duration)
+                        or new_duration < 0.5
+                    ):
+                        raise ValueError(
+                            f"Tempo inválido: {emote_id}"
+                        )
+
+                    emote["duration"] = new_duration
+                    durations[emote_id] = new_duration
+
+                # Salvar desativacoes
+                if emote_id in pending:
+                    emote["disabled"] = True
+                    disabled_ids.add(emote_id)
 
             if set(durations) != set(adjustments):
                 raise ValueError(
                     "Existem ajustes de emotes ausentes na lista."
                 )
 
+            if disabled_ids != set(pending):
+                raise ValueError(
+                    "Existem emotes selecionados ausentes na lista."
+                )
+
+            total = sum(
+                1 for emote in updated
+                if not emote.get("disabled", False)
+            )
+
+            if total == 0:
+                raise ValueError(
+                    "Não é possível desativar todos os emotes."
+                )
+
             await self.bot.highrise.send_whisper(
                 user.id,
-                f"💾 Salvando {count} emotes no GitHub..."
+                f"💾 Salvando alterações no GitHub..."
             )
 
             await asyncio.to_thread(
@@ -212,6 +234,7 @@ class Command:
                             durations[emote_id]
                         )
 
+            # Limpar ajustes salvos
             for emote_id, adjustment in adjustments.items():
                 current = self.bot.emote_adjustments.get(
                     emote_id, 0.0
@@ -228,12 +251,27 @@ class Command:
                 else:
                     self.bot.emote_adjustments[emote_id] = remaining
 
-            await self.bot.highrise.send_whisper(
-                user.id,
-                f"✅ {count} emotes salvos permanentemente no GitHub!"
+            # Limpar desativacoes salvas
+            pending_store = getattr(
+                self.bot, "emote_disabled_pending", {}
             )
 
-            print(f"[SALVAR] {count} emotes atualizados.")
+            for emote_id in disabled_ids:
+                pending_store.pop(emote_id, None)
+
+            print(
+                f"[SALVAR] {len(durations)} tempos atualizados | "
+                f"{len(disabled_ids)} desativados | "
+                f"{total} emotes ativos."
+            )
+
+            await self.bot.highrise.send_whisper(
+                user.id,
+                f"✅ Alterações salvas no GitHub!\n"
+                f"⏱️ Tempos ajustados: {len(durations)}\n"
+                f"❌ Desativados: {len(disabled_ids)}\n"
+                f"🎭 Emotes disponíveis: {total}"
+            )
 
         except Exception as e:
             print(f"[SALVAR] Erro: {e}")

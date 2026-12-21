@@ -3,18 +3,20 @@ import json
 import asyncio
 import urllib.request
 import urllib.parse
+import urllib.error
 import http.cookiejar
 
 
 BASE_URL = "https://dj.sparko-lab.com"
 
 
-def testar_login():
+def testar_radio():
     username = os.getenv("WAVECAST_USERNAME")
     password = os.getenv("WAVECAST_PASSWORD")
+    station_id = os.getenv("WAVECAST_STATION_ID")
 
-    if not username or not password:
-        raise RuntimeError("Credenciais não configuradas.")
+    if not username or not password or not station_id:
+        raise RuntimeError("Configuração incompleta.")
 
     cookies = http.cookiejar.CookieJar()
 
@@ -61,7 +63,51 @@ def testar_login():
     ) as response:
         session = json.loads(response.read())
 
-    return bool(session.get("user"))
+    if not session.get("user"):
+        raise RuntimeError("Login não autenticado.")
+
+    print(
+        "[WAVECAST] Login confirmado.",
+        flush=True
+    )
+
+    track = json.dumps({
+        "sourceType": "direct",
+        "sourceUrl": "https://example.com/stream.mp3",
+        "title": "Teste de autenticacao"
+    }).encode("utf-8")
+
+    request = urllib.request.Request(
+        BASE_URL + f"/api/stations/{station_id}/tracks",
+        data=track,
+        headers={
+            "Content-Type": "application/json"
+        },
+        method="POST"
+    )
+
+    try:
+        with opener.open(
+            request, timeout=20
+        ) as response:
+            print(
+                f"[WAVECAST] HTTP {response.status}",
+                flush=True
+            )
+
+            return "Faixa adicionada com sucesso!"
+
+    except urllib.error.HTTPError as e:
+        details = e.read().decode(
+            "utf-8", errors="replace"
+        )
+
+        print(
+            f"[WAVECAST] HTTP {e.code}: {details[:1000]}",
+            flush=True
+        )
+
+        return f"Erro ao adicionar faixa: HTTP {e.code}"
 
 
 class Command:
@@ -77,28 +123,21 @@ class Command:
             return
 
         try:
-            success = await asyncio.to_thread(
-                testar_login
+            result = await asyncio.to_thread(
+                testar_radio
             )
-
-            if success:
-                result = "Login Wavecast bem-sucedido!"
-            else:
-                result = "Sessão não autenticada."
-
-            print(f"[WAVECAST] {result}", flush=True)
 
             await self.bot.highrise.send_whisper(
                 user.id, result
             )
 
         except Exception as e:
-            result = f"Erro no login: {type(e).__name__}"
+            result = f"Erro: {type(e).__name__}"
 
-            if hasattr(e, "code"):
-                result += f" HTTP {e.code}"
-
-            print(f"[WAVECAST] {result}", flush=True)
+            print(
+                f"[WAVECAST] {result}",
+                flush=True
+            )
 
             await self.bot.highrise.send_whisper(
                 user.id, result

@@ -199,6 +199,8 @@ class Command:
             )
 
             if emote_command:
+                emote_command.load_emotes()
+
                 for player_id, emote_data in list(
                     emote_command.active_emotes.items()
                 ):

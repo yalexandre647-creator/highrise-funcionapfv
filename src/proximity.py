@@ -22,21 +22,7 @@ class Proximity:
             self.positions.clear()
             print(f"[PROXIMITY] Erro: {e}")
 
-        if self.bot.bot_user_id not in self.positions:
-            coords = config.coordinates
-
-            self.update(
-                User(
-                    id=self.bot.bot_user_id,
-                    username=config.botName
-                ),
-                Position(
-                    coords["x"],
-                    coords["y"],
-                    coords["z"],
-                    coords["facing"]
-                )
-            )
+ 
 
         print(
             f"[PROXIMITY] {len(self.positions)} "

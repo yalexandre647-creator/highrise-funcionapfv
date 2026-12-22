@@ -13,7 +13,10 @@ class CodeAdmin:
 
         command = message.strip().lower()
 
-        if command != "/inscritos":
+        if command not in (
+            "/inscritos",
+            "/codigoteste"
+        ):
             return False
 
         if user_id != OWNER_ID:
@@ -25,16 +28,29 @@ class CodeAdmin:
 
             return True
 
-        subscribers = await get_active_subscribers()
+        if command == "/inscritos":
 
-        total = len(subscribers)
+            subscribers = await get_active_subscribers()
 
-        await self.bot.highrise.send_message(
-            conversation_id,
-            "<#DDA0DD><b>📊 CENTRAL DE CÓDIGOS\n\n"
-            "<#FFFFFF>Inscritos ativos: "
-            f"<#FFD700><b>{total}\n\n"
-            "<#90EE90>🟢 Consulta realizada com sucesso!"
-        )
+            total = len(subscribers)
+
+            await self.bot.highrise.send_message(
+                conversation_id,
+                "<#DDA0DD><b>📊 CENTRAL DE CÓDIGOS\n\n"
+                "<#FFFFFF>Inscritos ativos: "
+                f"<#FFD700><b>{total}\n\n"
+                "<#90EE90>🟢 Consulta realizada com sucesso!"
+            )
+
+        elif command == "/codigoteste":
+
+            await self.bot.highrise.send_message(
+                conversation_id,
+                "<#DDA0DD><b>🎁 NOVO CÓDIGO HIGHRISE\n\n"
+                "<#FFFFFF>Código de resgate:\n\n"
+                "<#FFD700><b>TESTE2026\n\n"
+                "<#FFFFFF>Resgate antes que expire!\n\n"
+                "<#90EE90>🧪 Notificação de teste."
+            )
 
         return True

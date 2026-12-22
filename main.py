@@ -50,9 +50,11 @@ class Bot(BaseBot):
         )
 
     async def on_user_join(self, user: User, pos: Position) -> None:
+        self.proximity.update(user, pos)
         await handle_join(self, user)
 
     async def on_user_leave(self, user: User) -> None:
+        self.proximity.remove(user.id)
         await handle_leave(self, user)
 
     async def on_emote(self, user: User, emote_id: str, receiver: User | None) -> None:
@@ -65,6 +67,7 @@ class Bot(BaseBot):
         await handle_reactions(self, user, reaction, receiver)
 
     async def on_user_move(self, user: User, destination: Position | AnchorPosition) -> None:
+        self.proximity.update(user, destination)
         await handle_movements(self, user, destination)
 
     async def run(self, room_id, token):

@@ -34,7 +34,9 @@ async def on_chat(bot, user: User, message: str) -> None:
             return
 
         try:
-            answer = await ask_gemini(question)
+            answer = await ask_gemini(
+                question, user.id, user.username
+            )
 
             if answer:
                 await bot.highrise.chat(answer)

@@ -8,12 +8,14 @@ from asyncio import run as arun
 from config.config import authorization
 from src.database import test_connection
 from src.private_messages import PrivateMessages
+from src.code_worker import CodeWorker
 
 
 class Bot(BaseBot):
     def __init__(self):
         self.command_handler = CommandHandler(self)
         self.private_messages = PrivateMessages(self)
+        self.code_worker = CodeWorker(self)
         self.bot_user_id = None
         super().__init__()
 
@@ -21,6 +23,7 @@ class Bot(BaseBot):
         self.bot_user_id = session_metadata.user_id
         await handle_start(self, session_metadata)
         await test_connection()
+        self.code_worker.start()
 
     async def on_chat(self, user: User, message: str) -> None:
         await handle_chat(self, user, message)

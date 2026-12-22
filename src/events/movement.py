@@ -1,4 +1,5 @@
 import time
+from src.greetings import check_greeting
 from highrise.models import User, Position, AnchorPosition
 from config.config import loggers
 
@@ -12,6 +13,8 @@ async def on_move(bot, user: User, destination: Position | AnchorPosition) -> No
 
         if emote_command:
             emote_command.restart_on_move(user.id)
+
+        await check_greeting(bot, user)
 
     if getattr(bot, "follow_user_id", None) != user.id:
         return

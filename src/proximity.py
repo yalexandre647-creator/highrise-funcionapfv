@@ -6,7 +6,7 @@ from config.config import config
 class Proximity:
     def __init__(self, bot):
         self.bot = bot
-        self.radius = 3.0
+        self.radius = 12.0
         self.positions = {}
 
     async def sync(self):

@@ -6,18 +6,25 @@ from src.database import (
     subscriber_status
 )
 
+from src.code_events import (
+    get_latest_code,
+    get_recent_codes
+)
+
 
 MENU = (
-    "🎁 <b>CENTRAL DE CÓDIGOS HIGHRISE\n\n"
-    "Receba novos códigos e códigos reativados "
+    "<#DDA0DD><b>🎁 CENTRAL DE CÓDIGOS HIGHRISE\n\n"
+    "<#FFFFFF>Receba novos códigos e códigos reativados "
     "diretamente no seu privado, mesmo fora da sala!\n\n"
-    "📋 COMANDOS DISPONÍVEIS\n\n"
-    "/ativar — Receber notificações.\n"
-    "/desativar — Cancelar notificações.\n"
-    "/status — Consultar sua inscrição.\n"
-    "/ajuda — Exibir este menu.\n\n"
-    "💜 Serviço totalmente gratuito!\n\n"
-    "⚙️ Sistema criado por @XD_Yago"
+    "<#DDA0DD><b>📋 COMANDOS DISPONÍVEIS\n\n"
+    "<#FFD700>/ativar <#FFFFFF>— Receber notificações.\n"
+    "<#FFD700>/desativar <#FFFFFF>— Cancelar notificações.\n"
+    "<#FFD700>/status <#FFFFFF>— Consultar sua inscrição.\n"
+    "<#FFD700>/codigo <#FFFFFF>— Ver o último código.\n"
+    "<#FFD700>/codigos <#FFFFFF>— Ver os últimos 5 códigos.\n"
+    "<#FFD700>/ajuda <#FFFFFF>— Exibir este menu.\n\n"
+    "<#FFFFFF>💜 Serviço totalmente gratuito!\n\n"
+    "<#DDA0DD>⚙️ Sistema criado por @XD_Yago"
 )
 
 
@@ -67,10 +74,10 @@ class PrivateMessages:
 
                 await self.send(
                     conversation_id,
-                    "✅ <b>Inscrição ativada!\n\n"
-                    "Você receberá novos códigos "
+                    "<#90EE90><b>✅ Inscrição ativada!\n\n"
+                    "<#FFFFFF>Você receberá novos códigos "
                     "diretamente aqui no privado.\n\n"
-                    "Para cancelar, envie /desativar."
+                    "Para cancelar, envie <#FFD700>/desativar."
                 )
 
             elif command == "/desativar":
@@ -79,9 +86,9 @@ class PrivateMessages:
 
                 await self.send(
                     conversation_id,
-                    "🔕 <b>Notificações desativadas.\n\n"
-                    "Para voltar a receber códigos, "
-                    "envie /ativar."
+                    "<#FF9999><b>🔕 Notificações desativadas.\n\n"
+                    "<#FFFFFF>Para voltar a receber códigos, "
+                    "envie <#FFD700>/ativar."
                 )
 
             elif command == "/status":
@@ -92,16 +99,62 @@ class PrivateMessages:
 
                     await self.send(
                         conversation_id,
-                        "🟢 <b>Sua inscrição está ativa!\n"
-                        "Você receberá os próximos códigos."
+                        "<#90EE90><b>🟢 Sua inscrição está ativa!\n\n"
+                        "<#FFFFFF>Você receberá os próximos códigos."
                     )
 
                 else:
 
                     await self.send(
                         conversation_id,
-                        "🔴 <b>Sua inscrição está inativa.\n"
-                        "Envie /ativar para participar."
+                        "<#FF9999><b>🔴 Sua inscrição está inativa.\n\n"
+                        "<#FFFFFF>Envie <#FFD700>/ativar "
+                        "<#FFFFFF>para participar."
+                    )
+
+            elif command == "/codigo":
+
+                latest = await get_latest_code()
+
+                if latest:
+
+                    await self.send(
+                        conversation_id,
+                        "<#DDA0DD><b>🎁 ÚLTIMO CÓDIGO DIVULGADO\n\n"
+                        f"<#FFD700><b>{latest['code']}\n\n"
+                        "<#FFFFFF>Resgate antes que expire!"
+                    )
+
+                else:
+
+                    await self.send(
+                        conversation_id,
+                        "<#DDA0DD>📭 Nenhum código disponível no momento."
+                    )
+
+            elif command == "/codigos":
+
+                codes = await get_recent_codes(5)
+
+                if codes:
+
+                    lines = [
+                        f"<#FFFFFF>{i}. <#FFD700>{item['code']}"
+                        for i, item in enumerate(codes, 1)
+                    ]
+
+                    await self.send(
+                        conversation_id,
+                        "<#DDA0DD><b>🎁 ÚLTIMOS CÓDIGOS DIVULGADOS\n\n"
+                        + "\n".join(lines)
+                        + "\n\n<#FFFFFF>Alguns códigos podem ter expirado."
+                    )
+
+                else:
+
+                    await self.send(
+                        conversation_id,
+                        "<#DDA0DD>📭 Nenhum código disponível no momento."
                     )
 
             else:
@@ -137,8 +190,8 @@ class PrivateMessages:
 
                 await self.send(
                     conversation_id,
-                    "⚠️ <b>Serviço temporariamente indisponível. "
-                    "Tente novamente mais tarde."
+                    "<#FF9999><b>⚠️ Serviço temporariamente indisponível.\n\n"
+                    "<#FFFFFF>Tente novamente mais tarde."
                 )
 
             except Exception:

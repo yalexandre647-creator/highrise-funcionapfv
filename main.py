@@ -7,16 +7,18 @@ from src.handlers.handleCommands import CommandHandler
 from asyncio import run as arun
 from config.config import authorization
 from src.database import test_connection
-import asyncio
+from src.private_messages import PrivateMessages
 
 
 class Bot(BaseBot):
     def __init__(self):
         self.command_handler = CommandHandler(self)
-        self.dm_test_task = None
+        self.private_messages = PrivateMessages(self)
+        self.bot_user_id = None
         super().__init__()
 
     async def on_start(self, session_metadata: SessionMetadata) -> None:
+        self.bot_user_id = session_metadata.user_id
         await handle_start(self, session_metadata)
         await test_connection()
 
@@ -33,52 +35,13 @@ class Bot(BaseBot):
         is_new_conversation: bool
     ) -> None:
 
-        if user_id != "634dc0002878f7dc55944959":
+        if user_id == self.bot_user_id:
             return
 
-        try:
-            conversation = await self.highrise.get_messages(
-                conversation_id
-            )
-
-            if not conversation.messages:
-                return
-
-            message = conversation.messages[0].content
-
-            if not message or message.strip().lower() != "/teste":
-                return
-
-            if self.dm_test_task and not self.dm_test_task.done():
-                return
-
-            await self.highrise.send_message(
-                conversation_id,
-                "Teste iniciado! Saia da sala. Enviarei outra mensagem em 30 segundos."
-            )
-
-            self.dm_test_task = asyncio.create_task(
-                self.test_private_message(conversation_id)
-            )
-
-            print("[DM] Teste iniciado.", flush=True)
-
-        except Exception as e:
-            print(f"[DM] Erro: {e}", flush=True)
-
-    async def test_private_message(self, conversation_id: str) -> None:
-        try:
-            await asyncio.sleep(30)
-
-            await self.highrise.send_message(
-                conversation_id,
-                "Teste concluido! Se voce estiver fora da sala, nosso sistema de mensagens privadas funcionou!"
-            )
-
-            print("[DM] Mensagem enviada com sucesso.", flush=True)
-
-        except Exception as e:
-            print(f"[DM] Falha no envio: {e}", flush=True)
+        await self.private_messages.handle(
+            user_id,
+            conversation_id
+        )
 
     async def on_user_join(self, user: User, pos: Position) -> None:
         await handle_join(self, user)

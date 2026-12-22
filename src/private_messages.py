@@ -1,5 +1,6 @@
 import time
 
+from src.code_admin import CodeAdmin
 from src.database import (
     activate_subscriber,
     deactivate_subscriber,
@@ -34,6 +35,7 @@ class PrivateMessages:
         self.bot = bot
         self.last_menu = {}
         self.processing = set()
+        self.admin = CodeAdmin(bot)
 
     async def send(self, conversation_id, message):
 
@@ -64,6 +66,13 @@ class PrivateMessages:
                 return
 
             command = message.strip().lower()
+
+            if await self.admin.handle(
+                user_id,
+                conversation_id,
+                message
+            ):
+                return
 
             if command == "/ativar":
 

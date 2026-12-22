@@ -23,7 +23,7 @@ class Bot(BaseBot):
         self.bot_user_id = session_metadata.user_id
         await handle_start(self, session_metadata)
         await test_connection()
-        self.code_worker.start()
+         # self.code_worker.start()
 
     async def on_chat(self, user: User, message: str) -> None:
         await handle_chat(self, user, message)

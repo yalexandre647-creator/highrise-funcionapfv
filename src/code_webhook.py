@@ -1,7 +1,7 @@
 import os
 import hmac
 import json
-import re
+import hashlib
 import asyncio
 
 from src.code_filter import extract_code
@@ -16,10 +16,7 @@ WEBHOOK_SECRET = os.environ.get(
 def handle_code_webhook(handler):
 
     if not WEBHOOK_SECRET:
-
-        return 503, {
-            "status": "unavailable"
-        }
+        return 503, {"status": "unavailable"}
 
     authorization = handler.headers.get(
         "Authorization", ""
@@ -31,10 +28,7 @@ def handle_code_webhook(handler):
         authorization.encode("utf-8"),
         expected.encode("utf-8")
     ):
-
-        return 401, {
-            "status": "unauthorized"
-        }
+        return 401, {"status": "unauthorized"}
 
     try:
 
@@ -42,40 +36,61 @@ def handle_code_webhook(handler):
             handler.headers.get("Content-Length", "0")
         )
 
-        if length <= 0 or length > 16384:
+        if length <= 0 or length > 32768:
+            return 400, {"status": "invalid_size"}
 
-            return 400, {
-                "status": "invalid_size"
-            }
+        raw = handler.rfile.read(length).decode("utf-8")
 
-        raw = handler.rfile.read(length)
+        content_type = handler.headers.get(
+            "Content-Type", ""
+        ).lower()
 
-        data = json.loads(raw.decode("utf-8"))
+        if "application/json" in content_type:
 
-        if not isinstance(data, dict):
+            data = json.loads(raw)
 
-            return 400, {
-                "status": "invalid_data"
-            }
+            if not isinstance(data, dict):
+                return 400, {"status": "invalid_data"}
+
+            channel = data.get("channel", "")
+            event_id = data.get("event_id", "")
+            texts = [data.get("text", "")]
+
+        elif "text/plain" in content_type:
+
+            parts = raw.split("\n---HR---\n", 5)
+
+            if len(parts) != 6:
+                return 400, {"status": "invalid_format"}
+
+            channel = parts[0].strip()
+            notification_id = parts[1].strip()
+            timestamp = parts[2].strip()
+
+            if not notification_id or not timestamp:
+                return 400, {"status": "missing_event_id"}
+
+            event_id = hashlib.sha256(
+                f"{notification_id}:{timestamp}".encode("utf-8")
+            ).hexdigest()
+
+            texts = [
+                parts[3],
+                parts[4],
+                parts[5]
+            ]
+
+        else:
+            return 415, {"status": "unsupported_type"}
 
     except (ValueError, UnicodeError):
-
-        return 400, {
-            "status": "invalid_data"
-        }
-
-    channel = data.get("channel", "")
-    text = data.get("text", "")
-    event_id = data.get("event_id", "")
+        return 400, {"status": "invalid_data"}
 
     if not all(
         isinstance(value, str)
-        for value in (channel, text, event_id)
+        for value in [channel, event_id, *texts]
     ):
-
-        return 400, {
-            "status": "invalid_data"
-        }
+        return 400, {"status": "invalid_data"}
 
     if channel.strip().casefold() != "highrise updates":
 
@@ -84,18 +99,24 @@ def handle_code_webhook(handler):
             "reason": "different_channel"
         }
 
-    if not re.fullmatch(
-        r"[A-Za-z0-9_-]{1,128}",
-        event_id
-    ):
+    if not event_id.strip() or len(event_id) > 128:
+        return 400, {"status": "invalid_event_id"}
 
-        return 400, {
-            "status": "invalid_event_id"
-        }
+    code = None
 
-    code = extract_code(text)
+    for text in sorted(texts, key=len, reverse=True):
+
+        code = extract_code(text)
+
+        if code:
+            break
 
     if not code:
+
+        print(
+            "[WEBHOOK] Notificacao sem codigo.",
+            flush=True
+        )
 
         return 200, {
             "status": "ignored",
@@ -123,6 +144,11 @@ def handle_code_webhook(handler):
                 "status": "registered",
                 "code": code
             }
+
+        print(
+            "[WEBHOOK] Evento duplicado ignorado.",
+            flush=True
+        )
 
         return 200, {
             "status": "duplicate"

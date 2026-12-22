@@ -52,3 +52,42 @@ async def get_latest_code():
     codes = await get_recent_codes(1)
 
     return codes[0] if codes else None
+
+async def get_next_event():
+
+    result = await asyncio.to_thread(
+        request_database,
+        "GET",
+        "code_events?status=in.(pending,processing)"
+        "&order=id.asc"
+        "&limit=1"
+    )
+
+    return result[0] if result else None
+
+
+async def mark_event_processing(event_id):
+
+    await asyncio.to_thread(
+        request_database,
+        "PATCH",
+        f"code_events?id=eq.{int(event_id)}",
+        {"status": "processing"},
+        "return=minimal"
+    )
+
+
+async def mark_event_sent(event_id):
+
+    from datetime import datetime, timezone
+
+    await asyncio.to_thread(
+        request_database,
+        "PATCH",
+        f"code_events?id=eq.{int(event_id)}",
+        {
+            "status": "sent",
+            "sent_at": datetime.now(timezone.utc).isoformat()
+        },
+        "return=minimal"
+    )

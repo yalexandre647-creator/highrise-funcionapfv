@@ -6,6 +6,7 @@ from src.handlers.handleEvents import handle_chat, handle_join, handle_leave, ha
 from src.handlers.handleCommands import CommandHandler
 from asyncio import run as arun
 from config.config import authorization
+from src.database import test_connection
 import asyncio
 
 
@@ -17,6 +18,7 @@ class Bot(BaseBot):
 
     async def on_start(self, session_metadata: SessionMetadata) -> None:
         await handle_start(self, session_metadata)
+        await test_connection()
 
     async def on_chat(self, user: User, message: str) -> None:
         await handle_chat(self, user, message)

@@ -9,6 +9,21 @@ async def on_chat(bot, user: User, message: str) -> None:
 
     command = message.strip().lower()
 
+    # Teste temporario de proximidade
+    if command == "/distancia":
+        if user.username.lower() != config.ownerName.lower():
+            return
+
+        distance = bot.proximity.get_distance(user.id)
+        nearby = bot.proximity.is_nearby(user.id)
+
+        await bot.highrise.send_whisper(
+            user.id,
+            f"Distancia: {distance:.2f} | "
+            f"Proximo: {'Sim' if nearby else 'Nao'}"
+        )
+        return
+
     # IA: responde somente mensagens que começam com !
     if message.strip().startswith("!"):
         question = message.strip()[1:].strip()

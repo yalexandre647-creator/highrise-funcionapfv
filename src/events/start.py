@@ -20,16 +20,4 @@ async def on_start(bot, session_metadata: SessionMetadata) -> None:
             f"SDK Version: {session_metadata.sdk_version}"
         )
 
-    coords = config.coordinates
 
-    await bot.highrise.teleport(
-        bot.bot_user_id,
-        Position(
-            coords['x'],
-            coords['y'],
-            coords['z'],
-            coords['facing']
-        )
-    )
-
-    print(f"{config.botName} is now ready.")

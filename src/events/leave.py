@@ -6,6 +6,10 @@ async def on_leave(bot, user: User) -> None:
     if loggers.leave:
         print(f"User Left: {user.username}:{user.id}")
 
+    # Limpar controle de proximidade e conversa
+    getattr(bot, "greeted_nearby", set()).discard(user.id)
+    getattr(bot, "ai_conversations", {}).pop(user.id, None)
+
     # Limpar cooldowns do jogador
     bot.command_handler.clear_user_cooldowns(user.id)
 
@@ -24,5 +28,3 @@ async def on_leave(bot, user: User) -> None:
             f"[FOLLOW] Parei de seguir {user.username}.",
             flush=True
         )
-
-    await bot.highrise.chat(f"{user.username} Left the room!")

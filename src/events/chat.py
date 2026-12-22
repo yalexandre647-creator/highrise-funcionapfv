@@ -14,6 +14,8 @@ async def on_chat(bot, user: User, message: str) -> None:
         if user.username.lower() != config.ownerName.lower():
             return
 
+        await bot.proximity.sync()
+
         distance = bot.proximity.get_distance(user.id)
         nearby = bot.proximity.is_nearby(user.id)
 
@@ -24,7 +26,7 @@ async def on_chat(bot, user: User, message: str) -> None:
         )
         return
 
-    # IA: responde somente mensagens que começam com !
+    # IA
     if message.strip().startswith("!"):
         question = message.strip()[1:].strip()
 

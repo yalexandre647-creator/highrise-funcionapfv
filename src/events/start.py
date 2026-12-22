@@ -22,7 +22,8 @@ async def on_start(bot, session_metadata: SessionMetadata) -> None:
 
     coords = config.coordinates
 
-    await bot.highrise.walk_to(
+    await bot.highrise.teleport(
+        bot.bot_user_id,
         Position(
             coords['x'],
             coords['y'],

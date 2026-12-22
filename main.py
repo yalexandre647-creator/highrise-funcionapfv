@@ -9,6 +9,7 @@ from config.config import authorization
 from src.database import test_connection
 from src.private_messages import PrivateMessages
 from src.code_worker import CodeWorker
+from src.proximity import Proximity
 
 
 class Bot(BaseBot):
@@ -16,6 +17,7 @@ class Bot(BaseBot):
         self.command_handler = CommandHandler(self)
         self.private_messages = PrivateMessages(self)
         self.code_worker = CodeWorker(self)
+        self.proximity = Proximity(self)
         self.bot_user_id = None
         super().__init__()
 

@@ -41,6 +41,11 @@ class Proximity:
         user_data = self.positions.get(user_id)
 
         if not bot_data or not user_data:
+            print(
+                f"[PROXIMITY] Bot: {bot_data} | "
+                f"Jogador: {user_data}",
+                flush=True
+            )
             return float("inf")
 
         bot_position = bot_data[1]

@@ -87,7 +87,7 @@ class Command:
         if not target:
             return
 
-        if target.id in (user.id, self.bot.bot_user_id):
+        if target.id == user.id:
             return
 
         if not self.is_nearby(user.id, target.id):

@@ -9,7 +9,7 @@ from config.config import config
 # Emote 1, emote 2, atraso, repeticoes, intervalo
 INTERACTIONS = {
     "tapa": ("emote-slap", "emote-death", 1.5, 1, 0),
-    "soco": ("emote-superpunch", "emote-death2", 0.7, 1, 0),
+    "soco": ("emote-judochop", "emote-death2", 1.5, 1, 0),
     "chute": ("emote-kicking", "emote-deathdrop", 0.7, 1, 0),
     "neve": ("emote-snowball", "emoji-dizzy", 0.7, 1, 0),
     "susto": ("emote-jumpscared2", "emote-jumpscared1", 0.3, 1, 0),

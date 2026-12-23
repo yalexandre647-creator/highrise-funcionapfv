@@ -8,7 +8,7 @@ from config.config import config
 
 # Emote 1, emote 2, atraso, repeticoes, intervalo
 INTERACTIONS = {
-    "tapa": ("emote-slap", "emote-fail1", 1.5, 1, 0),
+    "tapa": ("emote-slap", "emote-death", 1.5, 1, 0),
     "soco": ("emote-superpunch", "emote-death2", 0.7, 1, 0),
     "chute": ("emote-kicking", "emote-deathdrop", 0.7, 1, 0),
     "neve": ("emote-snowball", "emoji-dizzy", 0.7, 1, 0),

@@ -90,7 +90,7 @@ class Bot(BaseBot):
                 (destination.x, destination.y, destination.z)
             )
 
-            if distance >= 10.0:
+            if distance >= 15.0 or abs(destination.y - old.y) >= 6.0:
                 try:
                     await self.highrise.teleport(
                         user.id, destination

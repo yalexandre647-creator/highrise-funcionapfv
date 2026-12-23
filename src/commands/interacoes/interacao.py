@@ -34,6 +34,9 @@ class Command:
         self.cooldowns = {}
         self.busy = set()
 
+        # Margem para finalizar a animacao
+        self.finish_margin = 0.5
+
     def is_nearby(self, first_id, second_id):
         positions = self.bot.proximity.positions
 
@@ -89,6 +92,13 @@ class Command:
         if not self.is_nearby(user.id, target.id):
             return
 
+        emote_command = (
+            self.bot.command_handler.commands.get("emote")
+        )
+
+        if not emote_command:
+            return
+
         now = time.monotonic()
 
         for player_id, expires in list(
@@ -97,10 +107,12 @@ class Command:
             if expires <= now:
                 self.cooldowns.pop(player_id, None)
 
+        players = (user.id, target.id)
+
         if any(
             player_id in self.busy
             or self.cooldowns.get(player_id, 0) > now
-            for player_id in (user.id, target.id)
+            for player_id in players
         ):
             return
 
@@ -109,11 +121,42 @@ class Command:
         self.cooldowns[user.id] = expires
         self.cooldowns[target.id] = expires
 
-        self.busy.update((user.id, target.id))
+        self.busy.update(players)
 
         first_emote, second_emote, delay, repeats, interval = interaction
 
+        pause_event = None
+        finish_at = time.monotonic()
+
+        async def send_interaction(emote_id, player_id):
+            nonlocal finish_at
+
+            await self.bot.highrise.send_emote(
+                emote_id, player_id
+            )
+
+            duration = emote_command.emote_durations.get(
+                emote_id, 10.0
+            )
+
+            finish_at = max(
+                finish_at,
+                time.monotonic()
+                + duration
+                + self.finish_margin
+            )
+
         try:
+            # Suspender os loops dos dois jogadores
+            pause_event = emote_command.pause_interaction(
+                *players
+            )
+
+            # Aguardar eventuais envios de loop em andamento
+            await emote_command.wait_for_loop_sends(
+                *players
+            )
+
             for cycle in range(repeats):
 
                 if not self.is_nearby(user.id, target.id):
@@ -122,17 +165,22 @@ class Command:
                 started = time.monotonic()
 
                 if delay == 0:
-                    await asyncio.gather(
-                        self.bot.highrise.send_emote(
+                    results = await asyncio.gather(
+                        send_interaction(
                             first_emote, user.id
                         ),
-                        self.bot.highrise.send_emote(
+                        send_interaction(
                             second_emote, target.id
-                        )
+                        ),
+                        return_exceptions=True
                     )
 
+                    for result in results:
+                        if isinstance(result, BaseException):
+                            raise result
+
                 else:
-                    await self.bot.highrise.send_emote(
+                    await send_interaction(
                         first_emote, user.id
                     )
 
@@ -145,7 +193,7 @@ class Command:
                     if not self.is_nearby(user.id, target.id):
                         break
 
-                    await self.bot.highrise.send_emote(
+                    await send_interaction(
                         second_emote, target.id
                     )
 
@@ -157,7 +205,7 @@ class Command:
                     )
 
         except Exception as e:
-            print(f"[INTERACAO] Erro: {e}")
+            print(f"[INTERACAO] Erro: {e}", flush=True)
 
         finally:
             if repeats > 1:
@@ -169,5 +217,19 @@ class Command:
                 self.cooldowns[user.id] = expires
                 self.cooldowns[target.id] = expires
 
-            self.busy.discard(user.id)
-            self.busy.discard(target.id)
+            try:
+                # Aguardar o fim das animacoes
+                remaining = max(
+                    finish_at - time.monotonic(), 0
+                )
+
+                await asyncio.sleep(remaining)
+
+            finally:
+                # Liberar os loops novamente
+                if pause_event is not None:
+                    emote_command.finish_interaction(
+                        pause_event, *players
+                    )
+
+                self.busy.difference_update(players)

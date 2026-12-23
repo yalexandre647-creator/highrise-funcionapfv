@@ -1,21 +1,35 @@
 import time
-from src.greetings import check_greeting
 from highrise.models import User, Position, AnchorPosition
 from config.config import loggers
 
 
-async def on_move(bot, user: User, destination: Position | AnchorPosition) -> None:
+async def on_move(
+    bot, user: User, destination: Position | AnchorPosition
+) -> None:
+
     if loggers.userMovement:
         print(f"{user.username} moved to {destination}")
 
     if isinstance(destination, Position):
-        emote_command = bot.command_handler.commands.get("emote")
+        emote_command = bot.command_handler.commands.get(
+            "emote"
+        )
 
         if emote_command:
             emote_command.restart_on_move(user.id)
 
-        await check_greeting(bot, user)
+        # Manter proximidade atualizada para interacoes
+        if (
+            user.id != bot.bot_user_id
+            and not getattr(bot, "follow_user_id", None)
+        ):
+            now = time.monotonic()
 
+            if now - getattr(bot, "last_proximity_sync", -1000) >= 20:
+                bot.last_proximity_sync = now
+                await bot.proximity.sync()
+
+    # Sistema de seguir jogador
     if getattr(bot, "follow_user_id", None) != user.id:
         return
 

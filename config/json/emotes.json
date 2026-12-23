@@ -132,7 +132,8 @@
   {
     "name": "think",
     "id": "emote-think",
-    "duration": 3.9
+    "duration": 3.9,
+    "disabled": true
   },
   {
     "name": "theatrical",
@@ -162,7 +163,8 @@
   {
     "name": "thumbsuck",
     "id": "emote-suckthumb",
-    "duration": 4.2
+    "duration": 4.2,
+    "disabled": true
   },
   {
     "name": "splitsdrop",
@@ -217,7 +219,8 @@
   {
     "name": "proposing",
     "id": "emote-proposing",
-    "duration": 4.3
+    "duration": 4.3,
+    "disabled": true
   },
   {
     "name": "peekaboo",
@@ -227,7 +230,8 @@
   {
     "name": "peace",
     "id": "emote-peace",
-    "duration": 5.8
+    "duration": 5.8,
+    "disabled": true
   },
   {
     "name": "panic",
@@ -317,7 +321,8 @@
   {
     "name": "hello",
     "id": "emote-hello",
-    "duration": 3.0
+    "duration": 3.0,
+    "disabled": true
   },
   {
     "name": "harlemshake",
@@ -327,7 +332,8 @@
   {
     "name": "happy",
     "id": "emote-happy",
-    "duration": 3.7
+    "duration": 3.7,
+    "disabled": true
   },
   {
     "name": "handstand",
@@ -372,12 +378,14 @@
   {
     "name": "facepalm",
     "id": "emote-exasperatedb",
-    "duration": 3.1
+    "duration": 3.1,
+    "disabled": true
   },
   {
     "name": "exasperated",
     "id": "emote-exasperated",
-    "duration": 2.4
+    "duration": 2.4,
+    "disabled": true
   },
   {
     "name": "elbowbump",
@@ -462,12 +470,14 @@
   {
     "name": "thumbsup",
     "id": "emoji-thumbsup",
-    "duration": 2.3
+    "duration": 2.3,
+    "disabled": true
   },
   {
     "name": "point",
     "id": "emoji-there",
-    "duration": 2.1
+    "duration": 2.1,
+    "disabled": true
   },
   {
     "name": "sneeze",

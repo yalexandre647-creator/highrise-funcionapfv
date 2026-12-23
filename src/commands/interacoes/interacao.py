@@ -10,14 +10,14 @@ from config.config import config
 INTERACTIONS = {
     "tapa": ("emote-slap", "emote-death", 1.5, 1, 0),
     "soco": ("emote-judochop", "emote-death2", 1.5, 1, 0),
-    "chute": ("emote-kicking", "emote-deathdrop", 0.7, 1, 0),
-    "neve": ("emote-snowball", "emoji-dizzy", 0.7, 1, 0),
-    "susto": ("emote-jumpscared2", "emote-jumpscared1", 0.3, 1, 0),
+    "chute": ("emote-kicking", "emote-deathdrop", 1.5, 1, 0),
+    "neve": ("emote-snowball", "emoji-dizzy", 2.5, 1, 0),
+    "susto": ("emote-jumpscared2", "emote-jumpscared1", 1.5, 1, 0),
     "abraco": ("emote-hug", "emote-hug", 0, 3, 3.5),
-    "beijo": ("emote-kiss", "emote-shy", 0.5, 1, 0),
+    "beijo": ("emote-kissing", "emote-kissing", 0.0, 1, 0),
     "aperto": ("emote-secrethandshake", "emote-secrethandshake", 0, 2, 4.0),
     "reverencia": ("emote-bow", "emoji-clapping", 0.5, 3, 3.3),
-    "zoar": ("emote-laughing", "emote-exasperatedb", 0.5, 3, 3.6)
+    "zoar": ("emote-laughing", "emote-exasperatedb", 1.0, 3, 3.6)
 }
 
 

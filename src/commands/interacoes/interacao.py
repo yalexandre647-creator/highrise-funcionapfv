@@ -6,22 +6,18 @@ from highrise.models import User, Position
 from config.config import config
 
 
+# Emote 1, emote 2, atraso, repeticoes, intervalo
 INTERACTIONS = {
-    "tapa": ("emote-slap", "emote-fail1", 0.5),
-    "soco": ("emote-superpunch", "emote-death2", 0.7),
-    "chute": ("emote-kicking", "emote-deathdrop", 0.7),
-    "neve": ("emote-snowball", "emoji-dizzy", 0.7),
-    "susto": ("emote-jumpscared2", "emote-jumpscared1", 0.3),
-    "zumbi": ("emote-zombierun", "emoji-scared", 0.5),
-    "abraco": ("emote-hug", "emote-hug", 0),
-    "beijo": ("emote-kiss", "emote-shy", 0.5),
-    "aperto": ("emote-secrethandshake", "emote-secrethandshake", 0),
-    "amor": ("emote-heartshape", "emote-hearteyes", 0.5),
-    "duelo": ("emote-swordfight", "emote-swordfight", 0),
-    "reverencia": ("emote-bow", "emoji-clapping", 0.5),
-    "cotovelo": ("emote-elbowbump", "emote-elbowbump", 0),
-    "oi": ("emote-wave", "emote-wave", 0),
-    "zoar": ("emote-laughing", "emote-exasperatedb", 0.5)
+    "tapa": ("emote-slap", "emote-fail1", 0.5, 1, 0),
+    "soco": ("emote-superpunch", "emote-death2", 0.7, 1, 0),
+    "chute": ("emote-kicking", "emote-deathdrop", 0.7, 1, 0),
+    "neve": ("emote-snowball", "emoji-dizzy", 0.7, 1, 0),
+    "susto": ("emote-jumpscared2", "emote-jumpscared1", 0.3, 1, 0),
+    "abraco": ("emote-hug", "emote-hug", 0, 3, 3.5),
+    "beijo": ("emote-kiss", "emote-shy", 0.5, 1, 0),
+    "aperto": ("emote-secrethandshake", "emote-secrethandshake", 0, 2, 4.0),
+    "reverencia": ("emote-bow", "emoji-clapping", 0.5, 3, 3.3),
+    "zoar": ("emote-laughing", "emote-exasperatedb", 0.5, 3, 3.6)
 }
 
 
@@ -115,39 +111,63 @@ class Command:
 
         self.busy.update((user.id, target.id))
 
-        first_emote, second_emote, delay = interaction
+        first_emote, second_emote, delay, repeats, interval = interaction
 
         try:
-            if delay == 0:
-                await asyncio.gather(
-                    self.bot.highrise.send_emote(
-                        first_emote, user.id
-                    ),
-                    self.bot.highrise.send_emote(
-                        second_emote, target.id
-                    )
-                )
-            else:
+            for cycle in range(repeats):
+
+                if not self.is_nearby(user.id, target.id):
+                    break
+
                 started = time.monotonic()
 
-                await self.bot.highrise.send_emote(
-                    first_emote, user.id
-                )
+                if delay == 0:
+                    await asyncio.gather(
+                        self.bot.highrise.send_emote(
+                            first_emote, user.id
+                        ),
+                        self.bot.highrise.send_emote(
+                            second_emote, target.id
+                        )
+                    )
 
-                elapsed = time.monotonic() - started
+                else:
+                    await self.bot.highrise.send_emote(
+                        first_emote, user.id
+                    )
 
-                await asyncio.sleep(
-                    max(delay - elapsed, 0)
-                )
+                    elapsed = time.monotonic() - started
 
-                if self.is_nearby(user.id, target.id):
+                    await asyncio.sleep(
+                        max(delay - elapsed, 0)
+                    )
+
+                    if not self.is_nearby(user.id, target.id):
+                        break
+
                     await self.bot.highrise.send_emote(
                         second_emote, target.id
+                    )
+
+                if cycle + 1 < repeats:
+                    elapsed = time.monotonic() - started
+
+                    await asyncio.sleep(
+                        max(interval - elapsed, 0)
                     )
 
         except Exception as e:
             print(f"[INTERACAO] Erro: {e}")
 
         finally:
+            if repeats > 1:
+                expires = (
+                    time.monotonic()
+                    + self.interaction_cooldown
+                )
+
+                self.cooldowns[user.id] = expires
+                self.cooldowns[target.id] = expires
+
             self.busy.discard(user.id)
             self.busy.discard(target.id)

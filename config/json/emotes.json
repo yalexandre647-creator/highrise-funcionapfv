@@ -1334,17 +1334,20 @@
   {
     "name": "swingcelebrate",
     "id": "emote-swing-celebrate",
-    "duration": 5.6
+    "duration": 5.6,
+    "disabled": true
   },
   {
     "name": "swingnet2",
     "id": "emote-swing-net-2",
-    "duration": 2.5
+    "duration": 2.5,
+    "disabled": true
   },
   {
     "name": "swingnet",
     "id": "emote-swing-net",
-    "duration": 2.6
+    "duration": 2.6,
+    "disabled": true
   },
   {
     "name": "idlesleep",
@@ -1414,7 +1417,8 @@
   {
     "name": "head in clouds",
     "id": "emote-cloud-idle",
-    "duration": 15
+    "duration": 15,
+    "disabled": true
   },
   {
     "name": "pumpkindance",
@@ -1424,7 +1428,8 @@
   {
     "name": "pumpkindancetogether",
     "id": "emote-collab-pumpkindance-left",
-    "duration": 8
+    "duration": 8,
+    "disabled": true
   },
   {
     "name": "scaredtodeath",

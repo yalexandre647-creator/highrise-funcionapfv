@@ -482,7 +482,8 @@
   {
     "name": "sneeze",
     "id": "emoji-sneeze",
-    "duration": 3
+    "duration": 3,
+    "disabled": true
   },
   {
     "name": "smirk",
@@ -507,7 +508,8 @@
   {
     "name": "pray",
     "id": "emoji-pray",
-    "duration": 5.8
+    "duration": 5.8,
+    "disabled": true
   },
   {
     "name": "stinky",
@@ -562,12 +564,14 @@
   {
     "name": "clap",
     "id": "emoji-clapping",
-    "duration": 2.2
+    "duration": 2.2,
+    "disabled": true
   },
   {
     "name": "raisetheroof",
     "id": "emoji-celebrate",
-    "duration": 3
+    "duration": 3,
+    "disabled": true
   },
   {
     "name": "arrogance",
@@ -617,7 +621,8 @@
   {
     "name": "pennywise",
     "id": "dance-pennywise",
-    "duration": 1.7
+    "duration": 1.7,
+    "disabled": true
   },
   {
     "name": "orangejuicedance",
@@ -717,12 +722,14 @@
   {
     "name": "heartfingers",
     "id": "emote-heartfingers",
-    "duration": 4
+    "duration": 4,
+    "disabled": true
   },
   {
     "name": "heartshape",
     "id": "emote-heartshape",
-    "duration": 6.2
+    "duration": 6.2,
+    "disabled": true
   },
   {
     "name": "hug",
@@ -832,17 +839,20 @@
   {
     "name": "casualdance",
     "id": "idle-dance-casual",
-    "duration": 7.8
+    "duration": 7.8,
+    "disabled": true
   },
   {
     "name": "pose1",
     "id": "emote-pose1",
-    "duration": 2.3
+    "duration": 2.3,
+    "disabled": true
   },
   {
     "name": "pose3",
     "id": "emote-pose3",
-    "duration": 4.5
+    "duration": 4.5,
+    "disabled": true
   },
   {
     "name": "pose5",
@@ -957,7 +967,8 @@
   {
     "name": "stargaze",
     "id": "emote-stargaze",
-    "duration": 1.1
+    "duration": 1.1,
+    "disabled": true
   },
   {
     "name": "slap",
@@ -1027,12 +1038,14 @@
   {
     "name": "cutesalute",
     "id": "emote-cutesalute",
-    "duration": 2.7
+    "duration": 2.7,
+    "disabled": true
   },
   {
     "name": "salut",
     "id": "emote-salute",
-    "duration": 3
+    "duration": 3,
+    "disabled": true
   },
   {
     "name": "tough",
@@ -1052,7 +1065,8 @@
   {
     "name": "runvertical",
     "id": "run-vertical",
-    "duration": 0.6
+    "duration": 0.6,
+    "disabled": true
   },
   {
     "name": "disappointed",
@@ -1062,7 +1076,8 @@
   {
     "name": "walkvertical",
     "id": "walk-vertical",
-    "duration": 1.2
+    "duration": 1.2,
+    "disabled": true
   },
   {
     "name": "confused2",
@@ -1072,7 +1087,8 @@
   {
     "name": "mine",
     "id": "mining-mine",
-    "duration": 3.7
+    "duration": 3.7,
+    "disabled": true
   },
   {
     "name": "miningsuccess",
@@ -1173,12 +1189,14 @@
   {
     "name": "hotcocoa",
     "id": "emote-holding-hot-cocoa",
-    "duration": 3.87
+    "duration": 3.87,
+    "disabled": true
   },
   {
     "name": "mittens",
     "id": "emote-mittens",
-    "duration": 3.17
+    "duration": 3.17,
+    "disabled": true
   },
   {
     "name": "groundsit",
@@ -1298,17 +1316,20 @@
   {
     "name": "riflethrow",
     "id": "emote-rifle-throw",
-    "duration": 6.6
+    "duration": 6.6,
+    "disabled": true
   },
   {
     "name": "swingsneakidle",
     "id": "emote-swing-sneak-Idle",
-    "duration": 2.35
+    "duration": 2.35,
+    "disabled": true
   },
   {
     "name": "swingnet3",
     "id": "emote-swing-net-3",
-    "duration": 5.0
+    "duration": 5.0,
+    "disabled": true
   },
   {
     "name": "swingcelebrate",

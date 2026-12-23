@@ -1,6 +1,5 @@
 from highrise.models import User
 from config.config import loggers, config
-from src.ai import ask_gemini
 
 
 async def on_chat(bot, user: User, message: str) -> None:
@@ -53,24 +52,3 @@ async def on_chat(bot, user: User, message: str) -> None:
         await bot.command_handler.handle_command(
             user, command
         )
-        return
-
-    # IA somente com prefixo !
-    if not text.startswith("!"):
-        return
-
-    question = text[1:].strip()
-
-    if not question:
-        return
-
-    try:
-        answer = await ask_gemini(
-            question, user.id, user.username
-        )
-
-        if answer:
-            await bot.highrise.chat(answer)
-
-    except Exception as e:
-        print(f"[AI] Erro: {e}")

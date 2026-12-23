@@ -25,9 +25,13 @@ class Command:
         self.group_counter = 0
         self.max_group_members = 10
 
-        # Controle de movimentação dos grupos
+        # Controle de movimentacao dos grupos
         self.group_paused = set()
         self.group_movement_tasks = {}
+
+        # Prioridade das interacoes
+        self.interaction_pauses = {}
+        self.loop_sends = {}
 
         if not hasattr(self.bot, "emote_adjustments"):
             self.bot.emote_adjustments = {}
@@ -39,6 +43,11 @@ class Command:
             encoding="utf-8"
         ) as f:
             emotes = json.load(f)
+
+        self.emote_durations = {
+            emote["id"]: float(emote["duration"])
+            for emote in emotes
+        }
 
         self.emotes = [
             emote for emote in emotes
@@ -62,6 +71,63 @@ class Command:
             return None
 
         return self.emotes_by_name.get(command)
+
+    def pause_interaction(self, *user_ids):
+        event = asyncio.Event()
+
+        for user_id in user_ids:
+            self.interaction_pauses[user_id] = event
+
+        return event
+
+    def finish_interaction(self, event, *user_ids):
+        for user_id in user_ids:
+            if self.interaction_pauses.get(user_id) is event:
+                self.interaction_pauses.pop(user_id, None)
+
+        event.set()
+
+    async def wait_for_interaction(self, user_id):
+        while user_id in self.interaction_pauses:
+            event = self.interaction_pauses[user_id]
+            await event.wait()
+
+    async def wait_for_loop_sends(self, *user_ids):
+        events = [
+            event
+            for user_id in user_ids
+            for event in self.loop_sends.get(user_id, ())
+        ]
+
+        if events:
+            await asyncio.gather(
+                *(event.wait() for event in events)
+            )
+
+    async def send_loop_emote(self, emote_id, user_id):
+        if user_id in self.interaction_pauses:
+            return
+
+        event = asyncio.Event()
+
+        pending = self.loop_sends.setdefault(
+            user_id, set()
+        )
+
+        pending.add(event)
+
+        try:
+            await self.bot.highrise.send_emote(
+                emote_id, user_id
+            )
+
+        finally:
+            pending.discard(event)
+
+            if not pending:
+                self.loop_sends.pop(user_id, None)
+
+            event.set()
 
     async def stop_loop(self, user_id):
         await self.leave_group(user_id)
@@ -203,7 +269,7 @@ class Command:
             return
 
         try:
-            await self.bot.highrise.send_emote(
+            await self.send_loop_emote(
                 emote_id, user_id
             )
 
@@ -230,6 +296,7 @@ class Command:
                     user_id
                     for user_id in group["members"]
                     if user_id not in self.group_paused
+                    and user_id not in self.interaction_pauses
                 ]
 
                 if members:
@@ -305,7 +372,7 @@ class Command:
         try:
             if first_move:
                 try:
-                    await self.bot.highrise.send_emote(
+                    await self.send_loop_emote(
                         "idle", user_id
                     )
                 except Exception as e:
@@ -330,12 +397,12 @@ class Command:
                 self.group_movement_tasks.pop(user_id, None)
 
     def restart_on_move(self, user_id):
-        # Movimentação de participante de grupo
+        # Movimentacao de participante de grupo
         if user_id in self.user_groups:
             self.restart_group_on_move(user_id)
             return
 
-        # Movimentação de emote individual
+        # Movimentacao de emote individual
         if user_id not in self.active_emotes:
             return
 
@@ -358,7 +425,7 @@ class Command:
             await self.cancel_loop(user_id)
 
             if user_id in self.active_emotes:
-                await self.bot.highrise.send_emote(
+                await self.send_loop_emote(
                     "idle", user_id
                 )
 
@@ -405,10 +472,12 @@ class Command:
 
         try:
             while True:
+                await self.wait_for_interaction(user_id)
+
                 start_time = asyncio.get_running_loop().time()
 
                 try:
-                    await self.bot.highrise.send_emote(
+                    await self.send_loop_emote(
                         emote_id, user_id
                     )
 
@@ -483,8 +552,7 @@ class Command:
 
         if selected_emote is None:
             await self.bot.highrise.send_whisper(
-                user.id,
-                "Emote not found. Check the name or number."
+                user.id, "Emote not found. Check the name or number."
             )
             return
 

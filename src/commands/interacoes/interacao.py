@@ -20,6 +20,18 @@ INTERACTIONS = {
     "zoar": ("emote-laughing", "emote-exasperatedb", 1.0, 3, 3.6)
 }
 
+INTERACTIONS.update({
+    "cachetada": INTERACTIONS["tapa"],
+    "golpe": INTERACTIONS["soco"],
+    "patada": INTERACTIONS["chute"],
+    "nieve": INTERACTIONS["neve"],
+    "abrazo": INTERACTIONS["abraco"],
+    "beso": INTERACTIONS["beijo"],
+    "apreton": INTERACTIONS["aperto"],
+    "apretón": INTERACTIONS["aperto"],
+    "broma": INTERACTIONS["zoar"]
+})
+
 
 class Command:
     def __init__(self, bot):

@@ -6,8 +6,7 @@ class Command:
     def __init__(self, bot):
         self.bot = bot
         self.name = "help"
-        self.aliases = ["ayuda"]
-        self.description = "Mostrar comandos disponibles"
+        self.description = "Show available commands"
         self.cooldown = 10
 
     async def execute(self, user: User, args: list, message: str):
@@ -20,20 +19,19 @@ class Command:
 
         pages = [
             (
-                "<#60A5FA><b>🎭 EMOTES Y BAILES\n"
-                f"<#FFFFFF>Escribe del 1 al {total} o el nombre del emote.\n"
-                "/lista — Ver todos los emotes.\n"
-                "/grupo — Bailar con alguien cercano.\n"
-                "PARAR — Detener el baile."
+                "<#60A5FA><b>🎭 EMOTES & DANCES\n"
+                f"<#FFFFFF>Type 1 to {total} or the emote name.\n"
+                "/list — View all emotes.\n"
+                "/group — Join a nearby dance.\n"
+                "STOP — Stop dancing."
             ),
             (
-                "<#60A5FA><b>🤝 INTERACCIONES\n"
-                "<#FFFFFF>Usa el comando seguido de @usuario.\n"
-                "Ejemplo: /abrazo @nombre\n"
-                "Distancia máxima: 5 bloques.\n\n"
-                "/cachetada /golpe /patada /nieve /susto\n"
-                "/abrazo /beso /apreton\n"
-                "/reverencia /broma"
+                "<#60A5FA><b>🤝 INTERACTIONS\n"
+                "<#FFFFFF>Use a command followed by @username.\n"
+                "Example: /hug @name\n"
+                "Max distance: 5 blocks.\n\n"
+                "/slap /punch /kick /snowball /scare\n"
+                "/hug /kiss /handshake /bow /tease"
             )
         ]
 

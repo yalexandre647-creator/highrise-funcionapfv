@@ -4,8 +4,9 @@ from highrise.models import User, Position
 class Command:
     def __init__(self, bot):
         self.bot = bot
-        self.name = "grupo"
-        self.description = "Entrar em uma dança próxima"
+        self.name = "group"
+        self.aliases = ["grupo"]
+        self.description = "Join a nearby dance"
         self.cooldown = 3
         self.radius = 3.0
 
@@ -18,7 +19,7 @@ class Command:
         if user.id in emote.user_groups:
             await self.bot.highrise.send_whisper(
                 user.id,
-                "¡Ya estás en un grupo!"
+                "You're already in a group!"
             )
             return
 
@@ -34,7 +35,7 @@ class Command:
         if not isinstance(my_position, Position):
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Ponte de pie para unirte a un grupo."
+                "Stand up to join a group."
             )
             return
 
@@ -68,7 +69,7 @@ class Command:
         if nearest is None:
             await self.bot.highrise.send_whisper(
                 user.id,
-                "No hay bailes disponibles cerca de ti."
+                "No available dances nearby."
             )
             return
 
@@ -82,7 +83,7 @@ class Command:
             if not joined:
                 await self.bot.highrise.send_whisper(
                     user.id,
-                    "Grupo lleno o no disponible."
+                    "Group is full or unavailable."
                 )
                 return
 
@@ -105,5 +106,5 @@ class Command:
 
         await self.bot.highrise.send_whisper(
             user.id,
-            f"¡Te has unido al baile de @{nearest.username}!"
+            f"You joined @{nearest.username}'s dance!"
         )

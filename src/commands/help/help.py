@@ -6,7 +6,8 @@ class Command:
     def __init__(self, bot):
         self.bot = bot
         self.name = "help"
-        self.description = "Mostrar comandos disponíveis"
+        self.aliases = ["ayuda"]
+        self.description = "Mostrar comandos disponibles"
         self.cooldown = 10
 
     async def execute(self, user: User, args: list, message: str):
@@ -19,26 +20,20 @@ class Command:
 
         pages = [
             (
-                "<#DDA0DD>🎭 EMOTES E DANÇAS\n"
-                f"<#FFFFFF>Digite de 1 a {total} ou o nome do emote.\n"
-                "/lista — Ver todos os emotes.\n"
-                "/grupo — Dançar com alguém próximo.\n"
-                "STOP — Parar a dança."
+                "<#60A5FA><b>🎭 EMOTES Y BAILES\n"
+                f"<#FFFFFF>Escribe del 1 al {total} o el nombre del emote.\n"
+                "/lista — Ver todos los emotes.\n"
+                "/grupo — Bailar con alguien cercano.\n"
+                "PARAR — Detener el baile."
             ),
             (
-                "<#DDA0DD>🤝 INTERAÇÕES\n"
-                "<#FFFFFF>Use o comando seguido de @usuário.\n"
-                "Exemplo: /tapa @nome\n"
-                "Distância máxima: 5 blocos.\n"
-                "/tapa /soco /chute /neve /susto\n"
-                "/abraco /beijo /aperto\n"
-                "/reverencia /zoar"
-            ),
-            (
-                "<#DDA0DD>🤖 CONVERSE COMIGO\n"
-                "<#FFFFFF>Use ! antes da mensagem.\n"
-                "Exemplo: !Como você está?\n\n"
-                "<#DDA0DD>📖 /help — Mostrar comandos."
+                "<#60A5FA><b>🤝 INTERACCIONES\n"
+                "<#FFFFFF>Usa el comando seguido de @usuario.\n"
+                "Ejemplo: /abrazo @nombre\n"
+                "Distancia máxima: 5 bloques.\n\n"
+                "/cachetada /golpe /patada /nieve /susto\n"
+                "/abrazo /beso /apreton\n"
+                "/reverencia /broma"
             )
         ]
 

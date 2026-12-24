@@ -77,7 +77,7 @@ class CommandHandler:
             if not all(p in user_permissions for p in command.permissions):
                 await self.bot.highrise.send_whisper(
                     user.id,
-                    " You don't have permission to use this comman."
+                    " You don't have permission to use this command."
                 )
                 return
 

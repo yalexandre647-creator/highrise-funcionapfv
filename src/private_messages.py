@@ -1,6 +1,8 @@
 import time
 
+from src.colors import ColorSystem, COLOR_MENU
 from src.code_admin import CodeAdmin
+
 from src.database import (
     activate_subscriber,
     deactivate_subscriber,
@@ -13,20 +15,6 @@ from src.code_events import (
 )
 
 
-MENU = (
-    "<#60A5FA><b>👋 Hi! I'm XD_bot_.\n\n"
-    "<#FFFFFF>Enjoy free emotes, group dances "
-    "and fun interactions with other players.\n\n"
-    "<#60A5FA><b>📖 COMMANDS\n\n"
-    "<#FFFFFF>/help — View all commands.\n"
-    "/list — View all emotes.\n"
-    "/group — Join a group dance.\n"
-    "STOP — Stop dancing.\n\n"
-    "Use these commands in the room chat.\n\n"
-    "<#60A5FA>💙 System created by @XD_Yago"
-)
-
-
 class PrivateMessages:
 
     def __init__(self, bot):
@@ -34,6 +22,7 @@ class PrivateMessages:
         self.last_menu = {}
         self.processing = set()
         self.admin = CodeAdmin(bot)
+        self.colors = ColorSystem()
 
     async def send(self, conversation_id, message):
 
@@ -65,6 +54,22 @@ class PrivateMessages:
 
             command = message.strip().lower()
 
+            # Sistema de cores
+            responses = self.colors.handle(
+                user_id, message
+            )
+
+            if responses is not None:
+
+                for response in responses:
+                    await self.send(
+                        conversation_id,
+                        response
+                    )
+
+                return
+
+            # Sistema administrativo
             if await self.admin.handle(
                 user_id,
                 conversation_id,
@@ -181,7 +186,7 @@ class PrivateMessages:
 
                 await self.send(
                     conversation_id,
-                    MENU
+                    COLOR_MENU
                 )
 
                 self.last_menu[user_id] = now

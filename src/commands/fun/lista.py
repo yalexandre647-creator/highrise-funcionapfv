@@ -5,7 +5,8 @@ from highrise.models import User
 class Command:
     def __init__(self, bot):
         self.bot = bot
-        self.name = "lista"
+        self.name = "list"
+        self.aliases = ["lista"]
         self.description = "Mostrar todos os emotes disponíveis"
         self.cooldown = 60
         self.sending = set()

@@ -5,7 +5,6 @@ class Command:
     def __init__(self, bot):
         self.bot = bot
         self.name = "group"
-        self.aliases = ["grupo"]
         self.description = "Join a nearby dance"
         self.cooldown = 3
         self.radius = 3.0

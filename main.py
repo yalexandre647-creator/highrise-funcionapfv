@@ -12,6 +12,7 @@ from src.database import test_connection
 from src.private_messages import PrivateMessages
 from src.code_worker import CodeWorker
 from src.proximity import Proximity
+from src.idle import IdleDance
 
 
 class Bot(BaseBot):
@@ -20,6 +21,7 @@ class Bot(BaseBot):
         self.private_messages = PrivateMessages(self)
         self.code_worker = CodeWorker(self)
         self.proximity = Proximity(self)
+        self.idle_dance = IdleDance(self)
         self.bot_user_id = None
         super().__init__()
 
@@ -29,6 +31,7 @@ class Bot(BaseBot):
         await self.proximity.sync()
         await test_connection()
         # self.code_worker.start()
+        self.idle_dance.start()
 
     async def on_chat(self, user: User, message: str) -> None:
         await handle_chat(self, user, message)

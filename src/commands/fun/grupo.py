@@ -18,7 +18,7 @@ class Command:
         if user.id in emote.user_groups:
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Você já está em um grupo!"
+                "¡Ya estás en un grupo!"
             )
             return
 
@@ -34,7 +34,7 @@ class Command:
         if not isinstance(my_position, Position):
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Fique em pé para entrar em um grupo."
+                "Ponte de pie para unirte a un grupo."
             )
             return
 
@@ -68,7 +68,7 @@ class Command:
         if nearest is None:
             await self.bot.highrise.send_whisper(
                 user.id,
-                "Nenhuma dança disponível perto de você."
+                "No hay bailes disponibles cerca de ti."
             )
             return
 
@@ -82,7 +82,7 @@ class Command:
             if not joined:
                 await self.bot.highrise.send_whisper(
                     user.id,
-                    "Grupo cheio ou indisponível."
+                    "Grupo lleno o no disponible."
                 )
                 return
 
@@ -105,5 +105,5 @@ class Command:
 
         await self.bot.highrise.send_whisper(
             user.id,
-            f"Você entrou na dança de @{nearest.username}!"
+            f"¡Te has unido al baile de @{nearest.username}!"
         )

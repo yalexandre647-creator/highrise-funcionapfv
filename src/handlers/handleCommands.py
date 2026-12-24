@@ -77,7 +77,7 @@ class CommandHandler:
             if not all(p in user_permissions for p in command.permissions):
                 await self.bot.highrise.send_whisper(
                     user.id,
-                    "Você não tem permissão para usar este comando."
+                    " You don't have permission to use this comman."
                 )
                 return
 
@@ -101,7 +101,7 @@ class CommandHandler:
             if remaining_time > 0:
                 await self.bot.highrise.send_whisper(
                     user.id,
-                    f"Aguarde {int(remaining_time) + 1} segundos."
+                    f"Please wait {int(remaining_time) + 1} seconds."
                 )
                 return
 

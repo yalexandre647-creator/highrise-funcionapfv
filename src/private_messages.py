@@ -14,16 +14,16 @@ from src.code_events import (
 
 
 MENU = (
-    "<#60A5FA><b>👋 ¡Hola! Soy XD_bot_.\n\n"
-    "<#FFFFFF>Disfruta de emotes gratis, bailes en grupo "
-    "e interacciones con otros jugadores.\n\n"
-    "<#60A5FA><b>📖 COMANDOS\n\n"
-    "<#FFFFFF>/ayuda — Ver todos los comandos.\n"
-    "/lista — Ver todos los emotes.\n"
-    "/grupo — Bailar en grupo.\n"
-    "PARAR — Detener el baile.\n\n"
-    "Usa estos comandos en el chat de la sala.\n\n"
-    "<#60A5FA>💙 Sistema creado por @XD_Yago"
+    "<#60A5FA><b>👋 Hi! I'm XD_bot_.\n\n"
+    "<#FFFFFF>Enjoy free emotes, group dances "
+    "and fun interactions with other players.\n\n"
+    "<#60A5FA><b>📖 COMMANDS\n\n"
+    "<#FFFFFF>/help — View all commands.\n"
+    "/list — View all emotes.\n"
+    "/group — Join a group dance.\n"
+    "STOP — Stop dancing.\n\n"
+    "Use these commands in the room chat.\n\n"
+    "<#60A5FA>💙 System created by @XD_Yago"
 )
 
 

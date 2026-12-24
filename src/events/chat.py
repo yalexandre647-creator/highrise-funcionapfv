@@ -30,16 +30,16 @@ async def on_chat(bot, user: User, message: str) -> None:
         return
 
     # Parar emote
-    if command == "stop":
-        await bot.command_handler.handle_command(
-            user, command
-        )
-        return
-
-    # Parar emote
     if command in ("stop", "parar", "/stop", "/parar"):
         await bot.command_handler.handle_command(
             user, "stop"
+        )
+        return
+
+    # Comandos com prefixo /
+    if text.startswith(config.prefix):
+        await bot.command_handler.handle_command(
+            user, message
         )
         return
 

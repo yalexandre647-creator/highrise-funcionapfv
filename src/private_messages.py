@@ -14,18 +14,16 @@ from src.code_events import (
 
 
 MENU = (
-    "<#DDA0DD><b>🎁 CENTRAL DE CÓDIGOS HIGHRISE\n\n"
-    "<#FFFFFF>Receba novos códigos e códigos reativados "
-    "diretamente no seu privado, mesmo fora da sala!\n\n"
-    "<#DDA0DD><b>📋 COMANDOS DISPONÍVEIS\n\n"
-    "<#FFD700>/ativar <#FFFFFF>— Receber notificações.\n"
-    "<#FFD700>/desativar <#FFFFFF>— Cancelar notificações.\n"
-    "<#FFD700>/status <#FFFFFF>— Consultar sua inscrição.\n"
-    "<#FFD700>/codigo <#FFFFFF>— Ver o último código.\n"
-    "<#FFD700>/codigos <#FFFFFF>— Ver os últimos 5 códigos.\n"
-    "<#FFD700>/ajuda <#FFFFFF>— Exibir este menu.\n\n"
-    "<#FFFFFF>💜 Serviço totalmente gratuito!\n\n"
-    "<#DDA0DD>⚙️ Sistema criado por @XD_Yago"
+    "<#60A5FA><b>👋 ¡Hola! Soy XD_bot_.\n\n"
+    "<#FFFFFF>Disfruta de emotes gratis, bailes en grupo "
+    "e interacciones con otros jugadores.\n\n"
+    "<#60A5FA><b>📖 COMANDOS\n\n"
+    "<#FFFFFF>/ayuda — Ver todos los comandos.\n"
+    "/lista — Ver todos los emotes.\n"
+    "/grupo — Bailar en grupo.\n"
+    "PARAR — Detener el baile.\n\n"
+    "Usa estos comandos en el chat de la sala.\n\n"
+    "<#60A5FA>💙 Sistema creado por @XD_Yago"
 )
 
 

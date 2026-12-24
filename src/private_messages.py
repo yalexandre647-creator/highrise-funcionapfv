@@ -184,10 +184,11 @@ class PrivateMessages:
                 if last is not None and now - last < 30:
                     return
 
-                await self.send(
-                    conversation_id,
-                    COLOR_MENU
-                )
+                for menu in COLOR_MENU:
+                    await self.send(
+                        conversation_id,
+                        menu
+                    )
 
                 self.last_menu[user_id] = now
 

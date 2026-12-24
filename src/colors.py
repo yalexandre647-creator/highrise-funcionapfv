@@ -183,7 +183,7 @@ class ColorSystem:
 
         return [
             hex_color,
-            f"<{hex_color}>{example}"
+            f"<{hex_color}><b>{example}"
         ]
 
     def handle(self, user_id, message):
@@ -208,6 +208,8 @@ class ColorSystem:
             previous = None
 
         language = previous[3] if previous else "en"
+
+        limit_notice = None
 
         if command in ("colors", "cores"):
 
@@ -240,7 +242,11 @@ class ColorSystem:
 
             return [response]
 
-        if raw in ("+", "-"):
+        adjustment_match = re.fullmatch(
+            r"([+-])([0-9]*)", raw
+        )
+
+        if adjustment_match:
 
             if previous is None:
                 return [
@@ -250,14 +256,52 @@ class ColorSystem:
 
             h, l, s, language, _ = previous
 
-            if raw == "+":
-                l = max(
-                    0.0, l - self.adjustment
+            direction = adjustment_match.group(1)
+
+            steps = min(
+                int(adjustment_match.group(2) or "1"),
+                20
+            )
+
+            if steps == 0:
+                return [
+                    "Use +1 ou -1." if language == "pt"
+                    else "Use +1 or -1."
+                ]
+
+            amount = self.adjustment * steps
+
+            if direction == "+":
+
+                notice = (
+                    "⚠️ Você chegou ao tom mais escuro."
+                    if language == "pt"
+                    else "⚠️ You reached the darkest shade."
                 )
+
+                if l <= 0.000001:
+                    return [notice]
+
+                l = max(0.0, round(l - amount, 6))
+
+                if l == 0.0:
+                    limit_notice = notice
+
             else:
-                l = min(
-                    1.0, l + self.adjustment
+
+                notice = (
+                    "⚠️ Você chegou ao tom mais claro."
+                    if language == "pt"
+                    else "⚠️ You reached the lightest shade."
                 )
+
+                if l >= 0.999999:
+                    return [notice]
+
+                l = min(1.0, round(l + amount, 6))
+
+                if l == 1.0:
+                    limit_notice = notice
 
         else:
 
@@ -302,6 +346,11 @@ class ColorSystem:
             h, l, s, language, now
         )
 
-        return self.format_color(
+        responses = self.format_color(
             h, l, s, language
         )
+
+        if limit_notice:
+            responses.append(limit_notice)
+
+        return responses

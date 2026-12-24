@@ -10,7 +10,7 @@ async def on_join(bot, user: User) -> None:
     total = len(emote_command.emotes) if emote_command else 0
 
     await bot.highrise.chat(
-        f"<#DDA0DD>👋<b> Bem-vindo(a), @{user.username}! 💜\n"
-        f"<#FFFFFF>💃 {total} emotes grátis!\n"
-        "<#DDA0DD>📖 Digite /help para conhecer os comandos."
+        f"<#60A5FA>👋<b> ¡Bienvenido/a, @{user.username}! 💙\n"
+        f"<#FFFFFF>💃 ¡{total} emotes gratis!\n"
+        "<#60A5FA>📖 Escribe /ayuda para ver los comandos."
     )

@@ -1,8 +1,6 @@
 import math
 from highrise.models import User
-
-
-OWNER_ID = "634dc0002878f7dc55944959"
+from config.admins import is_admin
 
 
 class Command:
@@ -16,7 +14,7 @@ class Command:
             self.bot.emote_adjustments = {}
 
     async def execute(self, user: User, args: list, message: str):
-        if user.id != OWNER_ID:
+        if not is_admin(user.id):
             return
 
         if not args or not args[0].isdecimal():

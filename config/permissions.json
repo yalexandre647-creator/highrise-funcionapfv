@@ -16,11 +16,6 @@
             "user_id": "6b02cd1ec4a2cb52256f52b6",
             "permissions": [
                 "admin",
-                "emote",
-                "teleport",
-                "print",
-                "say",
-                "walk",
                 "bring"
             ]
         }

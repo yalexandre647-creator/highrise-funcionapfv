@@ -23,7 +23,7 @@ class Command:
                 "<#60A5FA><b>🎭 EMOTES E DANÇAS\n"
                 f"<#FFFFFF>Digite de 1 a {total} ou o nome do emote.\n"
                 "/lista — Lista de emotes.\n"
-                "/group — Participar de uma dança em grupo.\n"
+                "/grupo — Participar de uma dança em grupo.\n"
                 "STOP — Parar de dançar."
             ),
             (

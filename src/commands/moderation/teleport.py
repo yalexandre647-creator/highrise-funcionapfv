@@ -8,7 +8,6 @@ class Command:
         self.bot = bot
         self.name = "teleport"
         self.description = "Teleport a player to a specific position"
-        self.aliases = ['tp']
         self.permissions = ['teleport']
         self.cooldown = 5
         with open("config/json/locations.json") as f:

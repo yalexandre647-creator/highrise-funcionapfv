@@ -2,13 +2,26 @@
     "permissions": [
         {
             "user_id": "634dc0002878f7dc55944959",
-            "username": "XD_yago",
             "permissions": [
+                "admin",
                 "emote",
                 "teleport",
                 "print",
                 "say",
-                "walk"
+                "walk",
+                "bring"
+            ]
+        },
+        {
+            "user_id": "6b02cd1ec4a2cb52256f52b6",
+            "permissions": [
+                "admin",
+                "emote",
+                "teleport",
+                "print",
+                "say",
+                "walk",
+                "bring"
             ]
         }
     ]

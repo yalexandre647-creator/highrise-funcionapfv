@@ -5,8 +5,9 @@ from highrise.models import User
 class Command:
     def __init__(self, bot):
         self.bot = bot
-        self.name = "help"
-        self.description = "Show available commands"
+        self.name = "ajuda"
+        self.aliases = ["help"]
+        self.description = "Mostra os comandos disponíveis"
         self.cooldown = 10
 
     async def execute(self, user: User, args: list, message: str):
@@ -19,19 +20,19 @@ class Command:
 
         pages = [
             (
-                "<#60A5FA><b>🎭 EMOTES & DANCES\n"
-                f"<#FFFFFF>Type 1 to {total} or the emote name.\n"
-                "/list — View all emotes.\n"
-                "/group — Join a nearby dance.\n"
-                "STOP — Stop dancing."
+                "<#60A5FA><b>🎭 EMOTES E DANÇAS\n"
+                f"<#FFFFFF>Digite de 1 a {total} ou o nome do emote.\n"
+                "/lista — Lista de emotes.\n"
+                "/group — Participar de uma dança em grupo.\n"
+                "STOP — Parar de dançar."
             ),
             (
-                "<#60A5FA><b>🤝 INTERACTIONS\n"
-                "<#FFFFFF>Use a command followed by @username.\n"
-                "Example: /hug @name\n"
-                "Max distance: 5 blocks.\n\n"
-                "/slap /punch /kick /snowball /scare\n"
-                "/hug /kiss /handshake /bow /tease"
+                "<#60A5FA><b>🤝 INTERAÇÕES\n"
+                "<#FFFFFF>Exemplo: /abraco @usuario\n"
+                "Distância máxima: 5 blocos.\n\n"
+                "/tapa /soco /chute /boladeneve /susto\n"
+                "/abraco /beijo /apertodemao\n"
+                "/reverencia /provocar"
             )
         ]
 

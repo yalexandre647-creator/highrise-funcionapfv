@@ -76,31 +76,7 @@ class Bot(BaseBot):
         destination: Position | AnchorPosition
     ) -> None:
 
-        previous = self.proximity.positions.get(user.id)
-
         self.proximity.update(user, destination)
-
-        if (
-            user.id != self.bot_user_id
-            and previous
-            and isinstance(previous[1], Position)
-            and isinstance(destination, Position)
-        ):
-            old = previous[1]
-
-            distance = math.dist(
-                (old.x, old.y, old.z),
-                (destination.x, destination.y, destination.z)
-            )
-
-            if distance >= 15.0 or abs(destination.y - old.y) >= 6.0:
-                try:
-                    await self.highrise.teleport(
-                        user.id, destination
-                    )
-                except Exception as e:
-                    print(f"[TELEPORT] Erro: {e}")
-
         await handle_movements(self, user, destination)
 
     async def run(self, room_id, token):

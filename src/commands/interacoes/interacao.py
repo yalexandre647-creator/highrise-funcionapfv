@@ -7,18 +7,18 @@ from config.config import config
 
 
 # Emote 1, emote 2, atraso, repeticoes, intervalo
-INTERACTIONS = {
-    "slap": ("emote-slap", "emote-death", 1.5, 1, 0),
-    "punch": ("emote-judochop", "emote-death2", 1.5, 1, 0),
-    "kick": ("emote-kicking", "emote-deathdrop", 1.5, 1, 0),
-    "snowball": ("emote-snowball", "emoji-dizzy", 3.70, 1, 0),
-    "scare": ("emote-jumpscared2", "emote-jumpscared1", 1.5, 1, 0),
-    "hug": ("emote-hug", "emote-hug", 0, 3, 3.5),
-    "kiss": ("emote-kissing", "emote-kissing", 0.0, 2, 0),
-    "handshake": ("emote-secrethandshake", "emote-secrethandshake", 0, 2, 4.0),
-    "bow": ("emote-bow", "emoji-clapping", 0.5, 3, 3.3),
-    "tease": ("emote-laughing", "emote-exasperatedb", 1.0, 3, 3.6)
-}
+INTERACTIONS.update({
+    "tapa": INTERACTIONS["slap"],
+    "soco": INTERACTIONS["punch"],
+    "chute": INTERACTIONS["kick"],
+    "boladeneve": INTERACTIONS["snowball"],
+    "susto": INTERACTIONS["scare"],
+    "abraco": INTERACTIONS["hug"],
+    "beijo": INTERACTIONS["kiss"],
+    "apertodemao": INTERACTIONS["handshake"],
+    "reverencia": INTERACTIONS["bow"],
+    "provocar": INTERACTIONS["tease"]
+})
 
 
 class Command:

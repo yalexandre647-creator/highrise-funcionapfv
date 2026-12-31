@@ -14,6 +14,13 @@ class Command:
         if len(args) != 1:
             return
 
+        if args[0].lower() == "grab":
+            await self.bot.highrise.teleport(
+                user.id,
+                Position(9, 0, 19, "BackLeft")
+            )
+            return
+
         response = await self.bot.highrise.get_room_users()
 
         destination = next(
